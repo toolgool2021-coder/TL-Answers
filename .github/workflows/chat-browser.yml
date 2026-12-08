@@ -1,5 +1,8 @@
 name: Chat studio browser checks
 on:
+  push:
+    branches: [main]
+    paths: ['index.html','chat-studio.js','chat-studio.css','tests/chat-browser.mjs','.github/workflows/chat-browser.yml']
   pull_request:
     paths: ['index.html','chat-studio.js','chat-studio.css','chat-preview.html','tests/chat-browser.mjs','.github/workflows/chat-browser.yml']
   workflow_dispatch:

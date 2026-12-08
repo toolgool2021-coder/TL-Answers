@@ -65,4 +65,19 @@ for(const width of [320,360,390,430]){
  assert.deepEqual(errors,[]);await page.close();console.log('Production fixture passed',width);
 }
 
+for(const mode of ["fresh","stale","missing"]){
+ const page=await browser.newPage({viewport:{width:360,height:760},isMobile:true,hasTouch:true,deviceScaleFactor:1});
+ await page.route('https://**/*',r=>r.abort());
+ if(mode==="stale")await page.route('**/chat-studio.js*',async route=>{const response=await route.fetch();const body=await response.text();await route.fulfill({response,body:body+'\nfor(const k of ["closeReactions","reactions","bindReactions","burstReaction"])delete window.TLChatStudio[k];'});});
+ if(mode==="missing")await page.route('**/chat-studio.js*',route=>route.abort());
+ const errors=[];page.on('pageerror',e=>errors.push(String(e)));
+ await page.goto('http://127.0.0.1:'+port+'/index.html?fixture=1');await page.waitForFunction(()=>!!window.__tlTest);
+ await page.evaluate(()=>window.__tlTest.enter(true));await page.locator('#tlBoot').waitFor({state:'detached'});
+ for(const [label,id] of [["Материалы","feed"],["Общий чат","chat"],["ЛС","direct"],["Вопросы","questions"],["Профиль","profile"],["OWNER","admin"],["Материалы","feed"]]){
+  await page.locator('#mobileNav').getByRole('button',{name:label,exact:true}).tap();
+  assert.equal(await page.locator('#'+id+'View').isVisible(),true,mode+' '+label);
+  assert.equal(await page.locator('#viewTitle').textContent(),label);
+ }
+ assert.deepEqual(errors,[]);await page.close();console.log('Navigation passed',mode);
+}
 }finally{await browser.close();server.close()}
