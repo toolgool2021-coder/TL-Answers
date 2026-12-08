@@ -259,7 +259,7 @@ function renderModeration(){if(!STAFF()||!$("moderationSummary"))return;const su
 
 const botActor=()=>OWNER_ONLY()?"Toolgool":String(state.profile?.name||"Участник").slice(0,80);
 function renderBotMessage(m){const mod=m.botKind==="moderation",item=element("div","","message tl-bot-message"+(mod?" tl-bot-moderation":""));const head=element("div","","tl-bot-head");const mark=element("span","","tl-bot-mark");mark.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="14" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 3v3M8 11h.01M16 11h.01M9 16h6" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"/></svg>';head.append(mark,element("strong","TL Bot"),element("span",mod?"СИСТЕМА":"БОТ","tl-bot-tag"),element("small",time(m.time)));item.append(head);let title="",lines=[];
- if(mod){const actor=m.actor||"Администратор",target=m.targetName||"Участник";
+ if(mod){const actor=(m.actorUid===OWNER?"OWNER · ":"MOD · ")+(m.actor||"Администратор"),target=m.targetName||"Участник";
  if(m.kind==="mute"){title="Выдан мут";lines=[actor+" замутил(а) "+target+" на "+m.minutes+" мин.", "До: "+time(m.until),"Причина: "+(m.reason||"Не указана")]}
  if(m.kind==="unmute"){title="Мут снят";lines=[actor+" снял(а) мут с "+target]}
  if(m.kind==="ban"){title="Участник заблокирован";lines=[actor+" заблокировал(а) "+target,"Причина: решение администрации"]}
