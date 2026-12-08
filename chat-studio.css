@@ -327,3 +327,17 @@ body.tl-no-motion .tl-mod-contour i,body.tl-no-motion .tl-mod-avatar-ring>*,body
 #chatItems .message:not(.tl-in-view) .tl-signature-letter,#dmMessages .message:not(.tl-in-view) .tl-signature-letter,#chatItems .message:not(.tl-in-view) .tl-owner-nick,#dmMessages .message:not(.tl-in-view) .tl-owner-nick,#chatItems .message:not(.tl-in-view) .tl-rgb-badge,#dmMessages .message:not(.tl-in-view) .tl-rgb-badge,#chatItems .message:not(.tl-in-view) .tl-vip-badge,#dmMessages .message:not(.tl-in-view) .tl-vip-badge,#chatItems .message:not(.tl-in-view) .tl-vip-gold,#dmMessages .message:not(.tl-in-view) .tl-vip-gold,#chatItems .message:not(.tl-in-view) .tl-vip-gradient,#dmMessages .message:not(.tl-in-view) .tl-vip-gradient,#chatItems .message:not(.tl-in-view) .tl-check-motion,#dmMessages .message:not(.tl-in-view) .tl-check-motion{animation-play-state:paused!important}
 #chatItems .message:not(.tl-in-view) .tl-signature-letter,#dmMessages .message:not(.tl-in-view) .tl-signature-letter{opacity:1!important;transform:none!important;clip-path:none!important}
 #chatItems .message:not(.tl-in-view) .tl-mod-nick,#dmMessages .message:not(.tl-in-view) .tl-mod-nick,#chatItems .message:not(.tl-in-view) .tl-mod-badge *,#dmMessages .message:not(.tl-in-view) .tl-mod-badge *{animation-play-state:paused!important}
+
+/* Consecutive messages: shared visual run, independent actions and replies. */
+:is(#chatItems,#dmMessages) .message.tl-grouped{--tl-group-corner:5px}
+:is(#chatItems,#dmMessages) .message.tl-group-followed{margin-bottom:2px;border-bottom-left-radius:var(--tl-group-corner);border-bottom-right-radius:var(--tl-group-corner)}
+:is(#chatItems,#dmMessages) .message.tl-group-continued{margin-top:2px;padding-top:8px;border-top-left-radius:var(--tl-group-corner);border-top-right-radius:var(--tl-group-corner)}
+:is(#chatItems,#dmMessages) .message.tl-group-continued:not(.mine){border-top-left-radius:var(--tl-group-corner);border-top-right-radius:15px}
+:is(#chatItems,#dmMessages) .message.tl-group-continued.mine{border-top-right-radius:var(--tl-group-corner);border-top-left-radius:15px}
+:is(#chatItems,#dmMessages) .message.tl-group-followed:not(.mine){border-bottom-right-radius:15px}
+:is(#chatItems,#dmMessages) .message.tl-group-followed.mine{border-bottom-left-radius:15px}
+:is(#chatItems,#dmMessages) .message.tl-group-continued>.meta[hidden]{display:none!important}
+:is(#chatItems,#dmMessages) .message.tl-group-continued>p{margin-top:0}
+.tl-group-time{position:relative;display:block;text-align:right;font-size:10px;line-height:1.2;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+.tl-owner-message .tl-group-time{color:#c8b394}.tl-mod-message .tl-group-time{color:#9fc2c3}
+:is(#chatItems,#dmMessages) .message.tl-group-continued .tl-chat-quote{margin-top:1px}
