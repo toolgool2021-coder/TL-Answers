@@ -112,7 +112,7 @@ body.tl-no-motion .tl-satin-ribbon,body.tl-no-motion .tl-satin-orb,body.tl-no-mo
 .post.tl-owner-message h3{color:#fff0d4}.post.tl-owner-message .meta{color:#d5c5ab}.post.tl-owner-message .meta:after{content:none}.post.tl-owner-message .posthead{gap:8px;flex-wrap:wrap}
 
 /* MODERATOR / SIGNAL — separate role language, no OWNER gold. */
-.tl-mod-nick{display:inline-block;max-width:100%;font-weight:800;color:#87ddd4;overflow-wrap:anywhere;background:linear-gradient(105deg,#75d5cf 0%,#95e6dc 22%,#c6faff 35%,#86b5f0 48%,#62c8be 64%,#75d5cf 100%);background-size:280% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:tlModNickFlow 3.7s linear infinite;animation-play-state:paused}
+.tl-mod-nick{display:inline-block;max-width:100%;font-weight:800;color:#87ddd4;overflow-wrap:anywhere;background:linear-gradient(105deg,#5bd6c9 0%,#80b8f1 19%,#e1ffff 32%,#71eee1 42%,#6998ed 58%,#5bd6c9 74%,#5bd6c9 100%);background-size:280% 100%;background-clip:text;-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:tlModNickFlow 2.8s linear infinite;animation-play-state:paused}
 .tl-mod-badge{width:23px;height:23px;display:inline-flex;align-items:center;flex:none;color:#8ce4da;vertical-align:middle}.tl-mod-badge svg{width:100%;height:100%;overflow:visible}
 .tl-mod-shield-back{fill:#1c4a50;stroke:#3b858a;stroke-width:.8}.tl-mod-shield-edge{fill:none;stroke:#85d9d2;stroke-width:1.4;stroke-dasharray:22 78;animation:tlModShieldOrbit 3.5s linear infinite;animation-play-state:paused}.tl-mod-shield-check{fill:none;stroke:#d0fff5;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;animation:tlModShieldDraw 5.4s ease-in-out infinite;animation-play-state:paused}.tl-mod-shield-trace{fill:none;stroke:#a6e9f1;stroke-width:1;stroke-linecap:round;opacity:.6}.tl-mod-shield-node{fill:#bafff0;animation:tlModNode 2.8s ease-in-out infinite;animation-play-state:paused}
 @keyframes tlModNickFlow{from{background-position:140% 0}to{background-position:-140% 0}}@keyframes tlModShieldOrbit{to{stroke-dashoffset:-100}}@keyframes tlModShieldDraw{0%,72%,100%{stroke-dashoffset:0}77%{stroke-dashoffset:100}90%{stroke-dashoffset:0}}@keyframes tlModNode{0%,100%{opacity:.35}45%{opacity:1}}
@@ -121,7 +121,7 @@ body.tl-no-motion .tl-satin-ribbon,body.tl-no-motion .tl-satin-orb,body.tl-no-mo
 .message.tl-mod-message{border-radius:19px 19px 19px 7px}.message.mine.tl-mod-message{border-radius:19px 19px 7px 19px}.post.tl-mod-message{border-radius:22px}
 .tl-mod-message .meta:after{content:"MOD";font-size:9px;letter-spacing:1.1px;font-weight:800;margin-left:auto;color:#a8e9e1;border:1px solid #76cec52b;border-radius:7px;padding:2px 6px;background:#75d4cf16}.post.tl-mod-message .meta:after{content:none}.tl-mod-message small,.tl-mod-message .meta{color:#acc9c9}
 .tl-mod-surface{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
-.tl-mod-wave{position:absolute;inset:-90% -35%;background:linear-gradient(122deg,transparent 38%,#56d5cb09 43%,#9cefea20 48%,#89cbe619 51%,transparent 60%);animation:tlModWave 6.8s ease-in-out infinite;animation-play-state:paused}
+.tl-mod-wave{position:absolute;inset:-90% -35%;background:linear-gradient(122deg,transparent 38%,#56d5cb14 43%,#9cefea35 48%,#89cbe626 51%,transparent 60%);animation:tlModWave 5.2s ease-in-out infinite;animation-play-state:paused}
 .tl-mod-field{position:absolute;right:-35px;top:-45px;width:150px;height:130px;border-radius:50%;background:radial-gradient(ellipse,#77b8e52d 0%,#47b8b51c 35%,transparent 70%);animation:tlModField 8s ease-in-out infinite;animation-play-state:paused}
 .tl-mod-circuit{position:absolute;right:8px;bottom:6px;width:60px;height:22px;opacity:.7}.tl-mod-circuit em{position:absolute;width:20px;height:1px;background:linear-gradient(90deg,transparent,#8de6da);right:0;bottom:3px;animation:tlModSignal 4.6s ease-in-out infinite;animation-play-state:paused}.tl-mod-circuit em:nth-child(2){width:30px;bottom:8px;animation-delay:-.35s}.tl-mod-circuit em:nth-child(3){width:12px;bottom:13px;animation-delay:-.7s}
 .tl-mod-edge{position:absolute;left:0;top:12%;bottom:15%;width:2px;border-radius:3px;background:linear-gradient(180deg,transparent,#69e0d37a,transparent);animation:tlModEdge 5s ease-in-out infinite;animation-play-state:paused}
@@ -213,3 +213,50 @@ body.tl-no-motion .tl-mod-nick,body.tl-no-motion .tl-mod-badge *,body.tl-no-moti
 #clearReply{padding:0;display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;font-size:21px;line-height:1}
 @media(prefers-reduced-motion:reduce){.tl-quote-gold-flow:before,.tl-quote-gold-flow:after,.tl-owner-arrival .tl-chat-quote,#chatItems .tl-quote-target{animation:none!important}}
 body.tl-no-motion .tl-quote-gold-flow:before,body.tl-no-motion .tl-quote-gold-flow:after,body.tl-no-motion .tl-owner-arrival .tl-chat-quote,body.tl-no-motion #chatItems .tl-quote-target{animation:none!important}
+
+/* SIGNAL / perimeter and profile assembly. Effects stay inside their host. */
+.tl-mod-contour{position:absolute;inset:0;border-radius:inherit;padding:1.5px;box-sizing:border-box;pointer-events:none;z-index:2;overflow:hidden;background:#75d4cd23}
+@supports ((-webkit-mask-composite:xor) or (mask-composite:exclude)){
+.tl-mod-contour{-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);mask-composite:exclude}
+.tl-mod-contour>i{position:absolute;inset:-180%;background:conic-gradient(from 0deg,transparent 0deg,#78ddd348 25deg,#82ebdf 48deg,#e4ffff 56deg,#729df0b0 67deg,transparent 94deg,transparent 180deg,#65bfc844 207deg,#8edbd9b0 228deg,transparent 253deg);animation:tlModPerimeter 5.4s linear infinite;animation-play-state:paused}}
+@supports not ((-webkit-mask-composite:xor) or (mask-composite:exclude)){.tl-mod-contour{padding:0;background:none;border:1px solid #8adbd3a0}.tl-mod-contour>i{display:none}}
+.tl-mod-message.tl-in-view>.tl-mod-contour>i,.tl-mod-identity.tl-in-view>.tl-mod-contour>i,.tl-mod-profile-dialog.tl-in-view>.tl-mod-contour>i{animation-play-state:running}
+@keyframes tlModPerimeter{to{transform:rotate(360deg)}}
+.tl-mod-signal-dots{position:absolute;left:10px;right:10px;bottom:4px;height:3px}.tl-mod-signal-dots i{position:absolute;width:3px;height:3px;border-radius:50%;background:#b1fff1;box-shadow:0 0 5px #78f9d9;opacity:0;animation:tlModDot 5s ease-in-out infinite;animation-play-state:paused}.tl-mod-signal-dots i:nth-child(2){animation-delay:-1.65s}.tl-mod-signal-dots i:nth-child(3){animation-delay:-3.3s}
+.tl-mod-message.tl-in-view .tl-mod-signal-dots i{animation-play-state:running}
+@keyframes tlModDot{0%,12%{left:0;opacity:0}23%{opacity:.9}75%{opacity:.55}88%,100%{left:98%;opacity:0}}
+.tl-mod-avatar-stage{position:relative;display:grid;place-items:center;flex:none;padding:4px}
+.tl-mod-avatar-ring{position:absolute;inset:0;border-radius:22px;pointer-events:none;overflow:hidden;border:1px solid #a5e9e24a}.tl-mod-avatar-ring i,.tl-mod-avatar-ring b{position:absolute;inset:0;border-radius:inherit;border:1.5px solid transparent;border-top-color:#aefbf0;border-right-color:#71b8ea;animation:tlModAvatarRing 4.6s ease-in-out infinite;animation-play-state:paused}.tl-mod-avatar-ring b{inset:2px;border-top-color:transparent;border-right-color:transparent;border-bottom-color:#78c6e5;border-left-color:#a9f5e1;animation-delay:-2.3s}
+.tl-mod-identity.tl-in-view .tl-mod-avatar-ring>*{animation-play-state:running}
+@keyframes tlModAvatarRing{0%,100%{opacity:.65;transform:rotate(0deg) scale(.96)}50%{opacity:1;transform:rotate(90deg) scale(.98)}}
+.tl-mod-profile-dialog{overflow:auto!important;max-height:85dvh;isolation:isolate;background:linear-gradient(145deg,var(--card),color-mix(in srgb,var(--card) 91%,#4b999f))!important}
+.tl-mod-profile-dialog>.tl-mod-contour{position:fixed;inset:0;padding:2px;z-index:5}
+.tl-mod-profile-dialog .tl-mod-identity{margin:0 0 3px;min-height:210px;padding:14px 16px 20px;background:radial-gradient(ellipse at 50% 55%,#32606b8c,transparent 65%),linear-gradient(140deg,#112c37,#20464d 60%,#152e40)}
+.tl-mod-profile-dialog .tl-mod-identity-main{flex-direction:column;justify-content:center;gap:9px;margin-top:18px;text-align:center}
+.tl-mod-profile-dialog .tl-mod-avatar-core{width:83px;height:83px;border-radius:24px;font-size:28px;flex-basis:83px;box-shadow:0 0 0 3px #8febe51c,0 7px 22px #061f2c55}
+.tl-mod-profile-dialog .tl-mod-avatar-stage{padding:6px}
+.tl-mod-profile-dialog .tl-mod-avatar-ring{border-radius:29px}
+.tl-mod-profile-dialog .tl-mod-identity-copy{max-width:100%;justify-items:center;gap:5px}
+.tl-mod-profile-dialog .tl-mod-identity-copy>.tl-mod-nick{font-size:26px}
+.tl-mod-profile-dialog .tl-mod-identity-seal{right:-12px;bottom:-16px;opacity:.16}
+.tl-mod-profile-dialog .tl-mod-identity-seal .tl-mod-badge{width:155px;height:155px}
+.tl-mod-profile-orbits,.tl-mod-profile-particles{display:none}
+.tl-mod-profile-dialog .tl-mod-profile-orbits,.tl-mod-profile-dialog .tl-mod-profile-particles{display:block;position:absolute;inset:0;overflow:hidden}
+.tl-mod-profile-orbits i{position:absolute;left:50%;top:48%;width:180px;height:90px;border:1px solid #a0e5e240;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg);animation:tlModOrbit 9s linear infinite;animation-play-state:paused}
+.tl-mod-profile-orbits i:nth-child(2){width:210px;height:108px;border-style:dashed;border-color:#81b8e63b;animation-direction:reverse;animation-duration:13s}
+@keyframes tlModOrbit{from{transform:translate(-50%,-50%) rotate(-24deg)}to{transform:translate(-50%,-50%) rotate(336deg)}}
+.tl-mod-profile-particles i{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#b1fdf0;box-shadow:0 0 6px #85f7e6;opacity:0;animation:tlModProfileParticle 4.4s var(--d) ease-in-out infinite;animation-play-state:paused}
+.tl-mod-profile-particles i:nth-child(1){--x:13%;--y:70%;--d:-.2s}.tl-mod-profile-particles i:nth-child(2){--x:24%;--y:43%;--d:-1.5s}.tl-mod-profile-particles i:nth-child(3){--x:77%;--y:24%;--d:-2.7s}.tl-mod-profile-particles i:nth-child(4){--x:83%;--y:69%;--d:-3.2s}.tl-mod-profile-particles i:nth-child(5){--x:64%;--y:12%;--d:-1s}.tl-mod-profile-particles i:nth-child(6){--x:34%;--y:86%;--d:-3.8s}
+@keyframes tlModProfileParticle{0%,100%{opacity:0;transform:translate(0,9px) scale(.5)}32%{opacity:.9}72%{opacity:.35;transform:translate(12px,-25px) scale(1.2)}}
+.tl-mod-identity.tl-in-view .tl-mod-profile-orbits i,.tl-mod-identity.tl-in-view .tl-mod-profile-particles i{animation-play-state:running}
+.tl-mod-profile-dialog[open] .tl-mod-identity{animation:tlModProfileAssemble .58s cubic-bezier(.17,.8,.22,1) both}
+.tl-mod-profile-dialog[open] .tl-mod-avatar-stage{animation:tlModAvatarAssemble .65s .14s cubic-bezier(.17,.8,.22,1) both}
+.tl-mod-profile-dialog[open] .tl-mod-identity-copy{animation:tlModProfileContent .4s .36s both}
+.tl-mod-profile-dialog[open] .tl-mod-permission{animation:tlModProfileContent .4s .50s both}.tl-mod-profile-dialog[open] .tl-mod-permission:nth-child(2){animation-delay:.57s}.tl-mod-profile-dialog[open] .tl-mod-permission:nth-child(3){animation-delay:.64s}
+.tl-mod-profile-dialog[open] .tl-mod-profile-footer,.tl-mod-profile-dialog[open] .tl-profile-close{animation:tlModProfileContent .36s .65s both}
+@keyframes tlModProfileAssemble{0%{opacity:0;clip-path:inset(42% 0 42% 0 round 20px)}100%{opacity:1;clip-path:none}}
+@keyframes tlModAvatarAssemble{0%{opacity:0;transform:translateY(10px) scale(.78)}70%{opacity:1;transform:translateY(-2px) scale(1.04)}100%{transform:none}}
+@keyframes tlModProfileContent{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.tl-mod-profile-footer{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;padding:7px 4px}.tl-mod-profile-footer .tl-mod-glyph{color:#85d9d1}
+@media(prefers-reduced-motion:reduce){.tl-mod-contour i,.tl-mod-avatar-ring>*,.tl-mod-signal-dots i,.tl-mod-profile-dialog[open] .tl-mod-identity,.tl-mod-profile-dialog[open] .tl-mod-avatar-stage,.tl-mod-profile-dialog[open] .tl-mod-identity-copy,.tl-mod-profile-dialog[open] .tl-mod-permission,.tl-mod-profile-dialog[open] .tl-mod-profile-footer,.tl-mod-profile-dialog[open] .tl-profile-close{animation:none!important}}
+body.tl-no-motion .tl-mod-contour i,body.tl-no-motion .tl-mod-avatar-ring>*,body.tl-no-motion .tl-mod-signal-dots i,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-identity,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-avatar-stage,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-identity-copy,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-permission,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-profile-footer,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-profile-close{animation:none!important}
