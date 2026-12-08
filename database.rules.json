@@ -206,6 +206,34 @@
           }
         }
       }
+    },
+    "directRooms": {
+      ".read": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
+      "$uid": {
+        ".read": "(auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') || (auth != null && auth.uid === $uid && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('settings').child('maintenance').val() !== true)",
+        ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
+        ".validate": "newData.hasChildren(['name','createdAt']) && newData.child('name').isString() && newData.child('name').val().length <= 80 && newData.child('createdAt').isNumber()",
+        "name": {},
+        "createdAt": {},
+        "$other": {
+          ".validate": false
+        }
+      }
+    },
+    "directMessages": {
+      "$uid": {
+        ".read": "((auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') || (auth != null && auth.uid === $uid && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('settings').child('maintenance').val() !== true)) && root.child('directRooms').child($uid).exists()",
+        "$id": {
+          ".write": "((auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') || (auth != null && auth.uid === $uid && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('settings').child('maintenance').val() !== true)) && root.child('directRooms').child($uid).exists() && !data.exists() && newData.exists() && newData.child('uid').val() === auth.uid",
+          ".validate": "newData.hasChildren(['uid','text','time']) && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 1000 && newData.child('time').val() === now",
+          "uid": {},
+          "text": {},
+          "time": {},
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }
