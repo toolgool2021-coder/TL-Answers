@@ -301,3 +301,13 @@ body.tl-no-motion .tl-mod-contour i,body.tl-no-motion .tl-mod-avatar-ring>*,body
 @media(prefers-reduced-motion:reduce){.tl-bot-mark svg *{animation:none!important}}body.tl-no-motion .tl-bot-mark svg *{animation:none!important}
 
 .tl-clear-status{padding:9px 10px;border-radius:10px;background:var(--card2);color:var(--text);overflow-wrap:anywhere}.tl-clear-status[data-state="error"]{border:1px solid #e28b9960;color:#efadb7}.tl-clear-dialog button:disabled{opacity:.65;cursor:wait}
+
+#chatForm[hidden],#chatMuteLock[hidden],#staffCommands[hidden],#cooldownInfo[hidden]{display:none!important}
+.tl-chat-mute-lock{display:flex;align-items:center;gap:10px;flex-shrink:0;margin-top:9px;padding:12px;border:1px solid #e47c895c;border-radius:14px;background:#d45c7012;color:#f1a1ad;min-width:0;animation:tlMuteLockIn .25s ease-out}
+.tl-chat-mute-lock>span{display:grid;place-items:center;flex:none;width:30px;height:30px;border-radius:10px;background:#ed84941a;font-size:23px;line-height:1}.tl-chat-mute-lock>div{display:grid;gap:4px;min-width:0}.tl-chat-mute-lock strong{font-size:12px}.tl-chat-mute-lock small{font-size:11px;color:#e9a6af;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+@keyframes tlMuteLockIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+#chatItems .tl-bot-local{border-style:dashed}.tl-bot-local .tl-bot-tag{letter-spacing:.02em}.tl-bot-local .tl-bot-summary{overflow-wrap:anywhere}.tl-bot-local .tl-bot-content{max-height:240px;overflow:auto}
+.tl-owner-workspace #adminNav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:5px;background:var(--card2);border:1px solid var(--border);border-radius:14px;margin:12px 0}.tl-owner-workspace #adminNav button{min-width:0;font-size:11px;padding:9px 3px;margin:0;border-radius:9px}.tl-owner-workspace #ownerStats{gap:6px}.tl-owner-workspace #ownerStats .metric{min-width:0;padding:9px}.tl-owner-workspace #ownerStats .metric span{font-size:10px;overflow-wrap:anywhere}
+.tl-owner-user-more{flex-basis:100%;min-width:0}.tl-owner-user-more summary{padding:7px 0;color:var(--muted);font-size:12px;cursor:pointer}.tl-owner-user-more button{margin:3px 3px 0 0;font-size:11px}
+.tl-chat-post-dialog{width:min(94vw,500px);box-sizing:border-box;max-height:85dvh;overflow:auto}.tl-chat-post-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.tl-chat-post-dialog #postFormTitle{display:none}
+@media(prefers-reduced-motion:reduce){.tl-chat-mute-lock{animation:none}}body.tl-no-motion .tl-chat-mute-lock{animation:none}

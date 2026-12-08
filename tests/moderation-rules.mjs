@@ -46,5 +46,11 @@ await assertFails(set(ref(db(O),'chatClear'),clear().chatClear));
 await assertSucceeds(update(ref(db(O)),clear()));
 await assertSucceeds(get(ref(db(U),'chatClear')));
 await env.withSecurityRulesDisabled(async ctx=>{const root=(await get(ref(ctx.database()))).val();if(root.chat||root.chatReactions||root.botCommands||!root.botModeration||!root.posts||!root.users)throw Error('Clear scope incorrect')});
+await assertSucceeds(set(ref(db(O),'staffDirectory'),{[U]:{name:'Member'},[V]:{name:'Victim'}}));
+await assertSucceeds(get(ref(db(M),'staffDirectory')));
+await assertFails(get(ref(db(U),'staffDirectory')));
+await assertFails(set(ref(db(M),'staffDirectory/'+U),{name:'Member'}));
+await assertFails(set(ref(db(O),'staffDirectory/'+U),{name:'Wrong name'}));
+await assertFails(set(ref(db(O),'staffDirectory/'+U),{name:'Member',email:'hidden'}));
 console.log('Firebase emulator: role protection, atomic notifications, bot identity and account date passed.');
 }finally{await env.cleanup()}

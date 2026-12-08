@@ -329,6 +329,19 @@
       "$other": {
         ".validate": false
       }
+    },
+    "staffDirectory": {
+      ".read": "((auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') || (auth != null && auth.uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('badges').child(auth.uid).val() === 'moderator' && root.child('settings').child('maintenance').val() !== true))",
+      ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
+      "$uid": {
+        ".validate": "newData.hasChildren(['name']) && $uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && root.child('users').child($uid).child('status').val() === 'approved'",
+        "name": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80 && newData.val() === root.child('users').child($uid).child('name').val()"
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
     }
   }
 }
