@@ -342,6 +342,20 @@
           ".validate": false
         }
       }
+    },
+    "chatTyping": {
+      ".read": "(auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)",
+      "$uid": {
+        "$session": {
+          ".write": "auth != null && auth.uid === $uid && (!newData.exists() || (((auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)) && (root.child('settings').child('chatEnabled').val() !== false || auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('badges').child(auth.uid).val() === 'moderator') && (root.child('users').child(auth.uid).child('mutedUntil').val() === null || root.child('users').child(auth.uid).child('mutedUntil').val() <= now) && (root.child('moderationMutes').child(auth.uid).child('until').val() === null || root.child('moderationMutes').child(auth.uid).child('until').val() <= now)))",
+          ".validate": "newData.hasChildren(['name','time']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && ((auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && newData.child('name').val() === 'Toolgool') || newData.child('name').val() === root.child('users').child(auth.uid).child('name').val()) && newData.child('time').val() === now",
+          "name": {},
+          "time": {},
+          "$other": {
+            ".validate": false
+          }
+        }
+      }
     }
   }
 }

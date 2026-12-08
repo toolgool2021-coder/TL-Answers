@@ -52,5 +52,11 @@ await assertFails(get(ref(db(U),'staffDirectory')));
 await assertFails(set(ref(db(M),'staffDirectory/'+U),{name:'Member'}));
 await assertFails(set(ref(db(O),'staffDirectory/'+U),{name:'Wrong name'}));
 await assertFails(set(ref(db(O),'staffDirectory/'+U),{name:'Member',email:'hidden'}));
+await assertSucceeds(set(ref(db(U),'chatTyping/'+U+'/session'),{name:'Member',time:serverTimestamp()}));
+await assertSucceeds(get(ref(db(V),'chatTyping')));
+await assertFails(set(ref(db(U),'chatTyping/'+V+'/session'),{name:'Victim',time:serverTimestamp()}));
+await assertFails(set(ref(db(U),'chatTyping/'+U+'/session'),{name:'Toolgool',time:serverTimestamp()}));
+await assertFails(set(ref(db(U),'chatTyping/'+U+'/session'),{name:'Member',time:serverTimestamp(),text:'draft'}));
+await assertSucceeds(remove(ref(db(U),'chatTyping/'+U+'/session')));
 console.log('Firebase emulator: role protection, atomic notifications, bot identity and account date passed.');
 }finally{await env.cleanup()}

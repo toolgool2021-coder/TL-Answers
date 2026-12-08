@@ -311,3 +311,12 @@ body.tl-no-motion .tl-mod-contour i,body.tl-no-motion .tl-mod-avatar-ring>*,body
 .tl-owner-user-more{flex-basis:100%;min-width:0}.tl-owner-user-more summary{padding:7px 0;color:var(--muted);font-size:12px;cursor:pointer}.tl-owner-user-more button{margin:3px 3px 0 0;font-size:11px}
 .tl-chat-post-dialog{width:min(94vw,500px);box-sizing:border-box;max-height:85dvh;overflow:auto}.tl-chat-post-head{display:flex;align-items:center;justify-content:space-between;gap:8px}.tl-chat-post-dialog #postFormTitle{display:none}
 @media(prefers-reduced-motion:reduce){.tl-chat-mute-lock{animation:none}}body.tl-no-motion .tl-chat-mute-lock{animation:none}
+
+/* Real-time typing strip: independent from message rendering. */
+#chatTyping[hidden]{display:none!important}
+.tl-typing{display:flex;align-items:center;gap:7px;flex-shrink:0;min-width:0;min-height:20px;padding:3px 5px 0;color:var(--primary);font-size:11px;line-height:1.35;animation:tlTypingIn .2s ease-out}
+#chatTypingText{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;min-width:0}
+.tl-typing[data-tone=owner]{color:#e6c17d}.tl-typing[data-tone=moderator]{color:#84d9d0}
+.tl-typing-dots{display:inline-flex;align-items:center;gap:3px;flex:none;height:12px}.tl-typing-dots i{width:4px;height:4px;border-radius:50%;background:currentColor;animation:tlTypingDot 1.1s infinite ease-in-out;opacity:.55}.tl-typing-dots i:nth-child(2){animation-delay:.13s}.tl-typing-dots i:nth-child(3){animation-delay:.26s}
+@keyframes tlTypingDot{0%,65%,100%{transform:translateY(0);opacity:.4}30%{transform:translateY(-3px);opacity:1}}@keyframes tlTypingIn{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tl-typing,.tl-typing-dots i{animation:none!important}}body.tl-no-motion .tl-typing,body.tl-no-motion .tl-typing-dots i{animation:none!important}
