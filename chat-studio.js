@@ -143,5 +143,5 @@ function bindReactions(item,current,choose){
 }
 
 function decorateMod(node,arrival){node.classList.add("tl-mod-message");const surface=document.createElement("span");surface.className="tl-mod-surface";surface.setAttribute("aria-hidden","true");surface.innerHTML='<i></i><b></b>';node.prepend(surface);watch(node);if(arrival){node.classList.add("tl-mod-arrival");setTimeout(()=>node.classList.remove("tl-mod-arrival"),750)}}
-window.TLChatStudio={catalog,emoji,renderText,decorate,decorateMod,composer,picker,setValue,focus,rawText,destroy,reactions,bindReactions,burstReaction,closeReactions};
+window.TLChatStudio={watch,catalog,emoji,renderText,decorate,decorateMod,composer,picker,setValue,focus,rawText,destroy,reactions,bindReactions,burstReaction,closeReactions};
 })();

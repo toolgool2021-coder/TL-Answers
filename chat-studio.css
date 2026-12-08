@@ -140,3 +140,41 @@ body.tl-no-motion .tl-satin-ribbon,body.tl-no-motion .tl-satin-orb,body.tl-no-mo
 .tl-bot-message.tl-bot-moderation{background:linear-gradient(135deg,#2a2721,#22251f);border-color:#d6b56b4d!important}
 .tl-bot-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:7px}.tl-bot-head>strong{color:#b7c9f7;font-size:12px}.tl-bot-head>small{margin-left:auto;font-size:10px;color:#a7b1c4}
 .tl-bot-mark{display:grid;place-items:center;width:25px;height:25px;border-radius:8px;background:#9db5ff20;color:#a9c1ff}.tl-bot-mark svg{width:19px;height:19px}.tl-bot-moderation .tl-bot-mark{background:#dec07b20;color:#f0d18d}.tl-bot-moderation .tl-bot-head>strong{color:#ecd6a2}.tl-bot-tag{font-size:8px;font-weight:750;letter-spacing:.08em;border-radius:6px;background:#ffffff12;padding:2px 5px}.tl-bot-title{display:block;font-size:13px;margin-bottom:5px}.tl-bot-message p{font-size:12px!important;margin:3px 0!important;line-height:1.5}.tl-bot-note{display:block;font-size:10px;color:#abb7ca;margin-top:5px}
+
+/* Inline reply / quotation system. Existing replyTo and replyText remain unchanged. */
+.tl-chat-quote{--quote-accent:#a4aeb9;--quote-ink:var(--text);position:relative;isolation:isolate;display:flex;align-items:center;gap:8px;min-width:0;max-width:100%;margin:7px 0 5px;padding:7px 8px;border-radius:11px;background:color-mix(in srgb,var(--card2) 70%,transparent);border:1px solid color-mix(in srgb,var(--quote-accent) 18%,transparent);overflow:hidden}
+.tl-chat-quote[data-host-role="vip"]{--quote-accent:#c6a868;background:#d8b86a0d}
+.tl-chat-quote[data-host-role="moderator"]{--quote-accent:#77cfc5;background:#63c4bb12}
+.tl-chat-quote[data-quote-role="owner"]{--quote-ink:#e9ca88}
+.tl-chat-quote[data-quote-role="vip"]{--quote-ink:#d6bf86}
+.tl-chat-quote[data-quote-role="moderator"]{--quote-ink:#91e0d6}
+.tl-quote-icon{display:grid;place-items:center;width:23px;height:29px;flex:0 0 23px;border-radius:7px;color:var(--quote-accent);background:color-mix(in srgb,var(--quote-accent) 11%,transparent)}
+.tl-quote-icon svg,.tl-quote-jump svg{width:16px;height:16px;display:block}
+.tl-quote-copy{display:grid;gap:2px;min-width:0;flex:1;overflow:hidden}
+.tl-quote-title{display:flex;align-items:center;gap:5px;min-width:0;line-height:1.3}
+.tl-quote-author{font-size:11px;font-weight:750;color:var(--quote-ink);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tl-quote-role{flex:none;font-size:8px;letter-spacing:.065em;font-weight:750;color:var(--quote-ink);opacity:.75}
+.tl-quote-text{display:block;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:12px;line-height:1.5;color:var(--muted)}
+.tl-quote-text .tl-vector-emoji{width:1.3em;height:1.3em;vertical-align:-.27em}
+.tl-quote-jump{flex:0 0 27px;width:27px;height:29px;display:grid;place-items:center;padding:0;border:0;border-radius:8px;background:transparent;color:var(--quote-accent)}
+.tl-chat-quote[data-host-role="owner"]{--quote-accent:#e6c17d;--quote-ink:#ffdf9e;border-radius:13px 16px 16px 13px;padding:8px 9px;background:radial-gradient(ellipse at 0 0,#b77d3b28,transparent 70%),linear-gradient(115deg,#4b3722b8,#34291bc4 63%,#67482260);border-color:#e1b5683e;box-shadow:inset 0 1px 0 #ffe8bb14}
+.tl-chat-quote[data-host-role="owner"] .tl-quote-icon{width:29px;flex-basis:29px;height:32px;background:linear-gradient(150deg,#edcc8f,#b67b31);color:#3d2714;box-shadow:inset 0 1px 0 #fff1c8a0,0 3px 8px #0002;transform:rotate(-4deg)}
+.tl-chat-quote[data-host-role="owner"] .tl-quote-text{color:#e3d1b5}
+.tl-quote-gold-flow{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none;border-radius:inherit}
+.tl-quote-gold-flow:before{content:"";position:absolute;inset:-100% -25%;background:linear-gradient(115deg,transparent 40%,#fbd79110 47%,#fff1bf2c 50%,#d4a05b18 54%,transparent 61%);animation:tlQuoteGoldFlow 6.3s ease-in-out infinite;animation-play-state:paused}
+.tl-quote-gold-flow:after{content:"";position:absolute;top:-25px;right:-18px;width:65px;height:65px;border-radius:50%;background:radial-gradient(ellipse,#ffda8c30,transparent 68%);animation:tlQuoteHalo 7s ease-in-out infinite;animation-play-state:paused}
+.tl-owner-message.tl-in-view .tl-quote-gold-flow:before,.tl-owner-message.tl-in-view .tl-quote-gold-flow:after,.tl-chat-quote.tl-in-view .tl-quote-gold-flow:before,.tl-chat-quote.tl-in-view .tl-quote-gold-flow:after{animation-play-state:running}
+@keyframes tlQuoteGoldFlow{0%,18%{transform:translateX(-60%);opacity:0}35%{opacity:1}65%,100%{transform:translateX(60%);opacity:0}}
+@keyframes tlQuoteHalo{0%,100%{transform:translate(0,0);opacity:.65}50%{transform:translate(-22px,16px);opacity:1}}
+.tl-owner-arrival .tl-chat-quote{animation:tlQuoteAssemble .45s .19s cubic-bezier(.18,.8,.25,1) both}
+.tl-owner-arrival:has(.tl-chat-quote)>p{animation-delay:.38s}
+.tl-owner-arrival:has(.tl-chat-quote)>.actions{animation-delay:.5s}
+@keyframes tlQuoteAssemble{from{opacity:0;clip-path:inset(0 80% 0 0 round 13px);transform:translateX(-4px)}to{opacity:1;clip-path:inset(0 round 13px);transform:none}}
+#chatItems .tl-quote-target{animation:tlQuoteTarget 1.2s ease-out both}
+@keyframes tlQuoteTarget{0%,25%{outline:2px solid var(--primary);outline-offset:2px}100%{outline:2px solid transparent;outline-offset:3px}}
+#replyRow.tl-reply-composer{display:flex;align-items:center;gap:6px;min-width:0;flex-shrink:0;margin-top:5px}
+.tl-reply-composer-content{min-width:0;flex:1}
+.tl-reply-composer .tl-chat-quote{margin:0}
+#clearReply{padding:0;display:grid;place-items:center;width:32px;height:32px;flex:none;border-radius:10px;font-size:21px;line-height:1}
+@media(prefers-reduced-motion:reduce){.tl-quote-gold-flow:before,.tl-quote-gold-flow:after,.tl-owner-arrival .tl-chat-quote,#chatItems .tl-quote-target{animation:none!important}}
+body.tl-no-motion .tl-quote-gold-flow:before,body.tl-no-motion .tl-quote-gold-flow:after,body.tl-no-motion .tl-owner-arrival .tl-chat-quote,body.tl-no-motion #chatItems .tl-quote-target{animation:none!important}
