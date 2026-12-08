@@ -328,19 +328,42 @@ body.tl-no-motion .tl-mod-contour i,body.tl-no-motion .tl-mod-avatar-ring>*,body
 #chatItems .message:not(.tl-in-view) .tl-signature-letter,#dmMessages .message:not(.tl-in-view) .tl-signature-letter{opacity:1!important;transform:none!important;clip-path:none!important}
 #chatItems .message:not(.tl-in-view) .tl-mod-nick,#dmMessages .message:not(.tl-in-view) .tl-mod-nick,#chatItems .message:not(.tl-in-view) .tl-mod-badge *,#dmMessages .message:not(.tl-in-view) .tl-mod-badge *{animation-play-state:paused!important}
 
-/* Consecutive messages: shared visual run, independent actions and replies. */
+
+/* Compact message layout; each bubble keeps its own actions and reaction target. */
+:is(#chatItems,#dmMessages) .message.tl-compact-bubble{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:end;column-gap:5px;row-gap:0;min-width:0;width:fit-content;max-width:94%;padding:6px 9px;margin-block:6px;box-shadow:none}
+:is(#chatItems,#dmMessages) .tl-compact-bubble>.meta{grid-column:1/-1;grid-row:1;margin:0 0 4px;min-width:0}
+:is(#chatItems,#dmMessages) .tl-compact-bubble>.tl-chat-quote{grid-column:1/-1;grid-row:2;margin:1px 0 4px}
+:is(#chatItems,#dmMessages) .tl-compact-bubble>p{grid-column:1/3;grid-row:3;margin:0;padding:2px 0;min-width:0;line-height:1.42;align-self:center;overflow-wrap:anywhere}
+:is(#chatItems,#dmMessages) .tl-compact-bubble>.actions{grid-column:3;grid-row:3;margin:0;gap:3px;justify-content:flex-end;min-width:0}
+:is(#chatItems,#dmMessages) .tl-compact-bubble .tl-message-menu{margin:0}
+:is(#chatItems,#dmMessages) .tl-compact-bubble .tl-message-menu summary{min-width:27px;min-height:28px;width:27px;height:28px;border:0;border-radius:7px;background:transparent;color:var(--muted);font-size:17px;opacity:.8}
+:is(#chatItems,#dmMessages) .tl-compact-bubble .tl-message-menu summary:active,:is(#chatItems,#dmMessages) .tl-compact-bubble .tl-message-menu[open] summary{background:#ffffff0c;opacity:1}
+:is(#chatItems,#dmMessages) .tl-compact-bubble .tl-message-menu[open]{flex-basis:100%}
+:is(#chatItems,#dmMessages) .tl-compact-bubble .tl-menu-items{gap:4px;justify-content:flex-end}
 :is(#chatItems,#dmMessages) .message.tl-grouped{--tl-group-corner:5px}
-:is(#chatItems,#dmMessages) .message.tl-group-followed{margin-bottom:2px;border-bottom-left-radius:var(--tl-group-corner);border-bottom-right-radius:var(--tl-group-corner)}
-:is(#chatItems,#dmMessages) .message.tl-group-continued{margin-top:2px;padding-top:8px;border-top-left-radius:var(--tl-group-corner);border-top-right-radius:var(--tl-group-corner)}
-:is(#chatItems,#dmMessages) .message.tl-group-continued:not(.mine){border-top-left-radius:var(--tl-group-corner);border-top-right-radius:15px}
-:is(#chatItems,#dmMessages) .message.tl-group-continued.mine{border-top-right-radius:var(--tl-group-corner);border-top-left-radius:15px}
-:is(#chatItems,#dmMessages) .message.tl-group-followed:not(.mine){border-bottom-right-radius:15px}
-:is(#chatItems,#dmMessages) .message.tl-group-followed.mine{border-bottom-left-radius:15px}
+:is(#chatItems,#dmMessages) .message.tl-group-followed{margin-bottom:1px;border-bottom-left-radius:5px;border-bottom-right-radius:5px}
+:is(#chatItems,#dmMessages) .message.tl-group-continued{margin-top:1px;padding:5px 8px;border-top-left-radius:5px;border-top-right-radius:5px}
+:is(#chatItems,#dmMessages) .message.tl-group-continued:not(.mine){border-top-right-radius:14px}
+:is(#chatItems,#dmMessages) .message.tl-group-continued.mine{border-top-left-radius:14px}
+:is(#chatItems,#dmMessages) .message.tl-group-followed:not(.mine){border-bottom-right-radius:14px}
+:is(#chatItems,#dmMessages) .message.tl-group-followed.mine{border-bottom-left-radius:14px}
 :is(#chatItems,#dmMessages) .message.tl-group-continued>.meta[hidden]{display:none!important}
-:is(#chatItems,#dmMessages) .message.tl-group-continued>p{margin-top:0}
-.tl-group-time{position:relative;display:block;text-align:right;font-size:10px;line-height:1.2;color:var(--muted);margin-top:3px;font-variant-numeric:tabular-nums}
+:is(#chatItems,#dmMessages) .tl-group-continued>p{grid-column:1;grid-row:3}
+.tl-group-time{grid-column:2;grid-row:3;position:relative;display:block;white-space:nowrap;align-self:end;padding-bottom:3px;text-align:right;font-size:9px;line-height:1.15;color:var(--muted);font-variant-numeric:tabular-nums}
 .tl-owner-message .tl-group-time{color:#c8b394}.tl-mod-message .tl-group-time{color:#9fc2c3}
-:is(#chatItems,#dmMessages) .message.tl-group-continued .tl-chat-quote{margin-top:1px}
+:is(#chatItems,#dmMessages) .tl-bubble-no-actions>p{grid-column:1/-1}
+:is(#chatItems,#dmMessages) .tl-bubble-no-actions.tl-group-continued>p{grid-column:1/3}
+:is(#chatItems,#dmMessages) .tl-bubble-no-actions>.tl-group-time{grid-column:3}
+:is(#chatItems,#dmMessages) .tl-bubble-long>p{grid-column:1/-1}
+:is(#chatItems,#dmMessages) .tl-bubble-long>.actions,:is(#chatItems,#dmMessages) .tl-bubble-long>.tl-group-time{grid-row:4}
+:is(#chatItems,#dmMessages) .tl-bubble-reactions>p,:is(#chatItems,#dmMessages) .tl-compact-bubble:has(.tl-message-menu[open])>p{grid-column:1/-1}
+:is(#chatItems,#dmMessages) .tl-bubble-reactions.tl-group-continued>p,:is(#chatItems,#dmMessages) .tl-group-continued:has(.tl-message-menu[open])>p{grid-column:1/3}
+:is(#chatItems,#dmMessages) .tl-bubble-reactions>.tl-group-time,:is(#chatItems,#dmMessages) .tl-compact-bubble:has(.tl-message-menu[open])>.tl-group-time{grid-column:3;grid-row:3}
+:is(#chatItems,#dmMessages) .tl-bubble-reactions>.actions,:is(#chatItems,#dmMessages) .tl-compact-bubble:has(.tl-message-menu[open])>.actions{grid-column:1/-1;grid-row:4;margin-top:3px}
+:is(#chatItems,#dmMessages) .tl-bubble-reactions .tl-message-menu{margin-left:auto}
+:is(#chatItems,#dmMessages) .tl-group-continued.tl-owner-message{background:radial-gradient(ellipse at 92% 0,#9b6b3421,transparent 68%),linear-gradient(155deg,#32291f,#251f18)}
+:is(#chatItems,#dmMessages) .tl-group-continued.tl-owner-message .tl-satin-dust em:nth-child(n+3){display:none}
+@media(max-width:350px){:is(#chatItems,#dmMessages) .message.tl-compact-bubble{padding-inline:7px;column-gap:4px}}
 
 /* OWNER / AUREATE: a finite arrival sequence on recipients' screens only. */
 .tl-owner-message.tl-owner-received{--tl-arrival-elapsed:0ms;animation:tlReceiveBloom 920ms cubic-bezier(.18,.84,.24,1) both;animation-delay:calc(0ms - var(--tl-arrival-elapsed))}
