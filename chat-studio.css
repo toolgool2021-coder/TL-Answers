@@ -299,3 +299,5 @@ body.tl-no-motion .tl-mod-contour i,body.tl-no-motion .tl-mod-avatar-ring>*,body
 @keyframes tlRobotScan{0%,70%,100%{opacity:0;transform:translateY(0)}76%{opacity:.7}88%{opacity:.35;transform:translateY(9px)}94%{opacity:0;transform:translateY(9px)}}
 .tl-clear-dialog{box-sizing:border-box;width:min(92vw,380px);max-width:92vw}.tl-clear-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.tl-clear-heading strong{font-size:18px}.tl-clear-heading code{font-size:12px;color:var(--muted)}.tl-clear-dialog p{font-size:13px;line-height:1.5}.tl-clear-dialog small{display:block;margin-bottom:12px;color:var(--muted)}
 @media(prefers-reduced-motion:reduce){.tl-bot-mark svg *{animation:none!important}}body.tl-no-motion .tl-bot-mark svg *{animation:none!important}
+
+.tl-clear-status{padding:9px 10px;border-radius:10px;background:var(--card2);color:var(--text);overflow-wrap:anywhere}.tl-clear-status[data-state="error"]{border:1px solid #e28b9960;color:#efadb7}.tl-clear-dialog button:disabled{opacity:.65;cursor:wait}
