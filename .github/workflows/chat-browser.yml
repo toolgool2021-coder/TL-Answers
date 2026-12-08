@@ -1,0 +1,21 @@
+name: Chat studio browser checks
+on:
+  pull_request:
+    paths: ['index.html','chat-studio.js','chat-studio.css','chat-preview.html','tests/chat-browser.mjs','.github/workflows/chat-browser.yml']
+  workflow_dispatch:
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: node tests/smoke.mjs && node --check chat-studio.js && node tests/chat-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: chat-studio-screenshots
+          path: test-artifacts
