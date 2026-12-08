@@ -65,7 +65,7 @@
 .tl-emoji-grid button:active{background:#e1b76830}
 .tl-emoji-grid .tl-vector-emoji{width:min(100%,40px);height:auto;aspect-ratio:1}
 @keyframes tlPickerSlide{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-@media(max-width:800px){body:has(#chatView:not([hidden])),body:has(#directView:not([hidden])){overflow:hidden}body:has(#chatView:not([hidden])) .content,body:has(#directView:not([hidden])) .content{padding-bottom:0}#chatView:not([hidden]),#directView:not([hidden]){position:fixed;top:var(--tl-chat-top,84px);bottom:var(--tl-chat-bottom,78px);height:auto;left:10px;right:10px;z-index:5}body.tl-keyboard-open .mobilebar{transform:translateY(calc(-1 * var(--tl-keyboard,0px)))}}
+@media(max-width:800px){body:has(#workspace:not([hidden]) #chatView:not([hidden])),body:has(#workspace:not([hidden]) #directView:not([hidden])){overflow:hidden}body:has(#workspace:not([hidden]) #chatView:not([hidden])) .content,body:has(#workspace:not([hidden]) #directView:not([hidden])) .content{padding-bottom:0}#chatView:not([hidden]),#directView:not([hidden]){position:fixed;top:var(--tl-chat-top,84px);bottom:var(--tl-chat-bottom,78px);height:auto;left:10px;right:10px;z-index:5}body.tl-keyboard-open .mobilebar{transform:translateY(calc(-1 * var(--tl-keyboard,0px)))}}
 @media(max-width:350px){#chatView>.panel,#directView>.panel{padding:8px}#chatView .message,#directView .message{padding:8px 9px}.tl-emoji-grid{gap:2px}.tl-emoji-grid button{padding:2px}.tl-emoji-tabs button{padding-inline:6px}}
 @media(prefers-reduced-motion:reduce){.tl-owner-surface i,.tl-owner-surface b,.tl-owner-arrival,.tl-owner-arrival .meta,.tl-owner-arrival p,.tl-owner-arrival .actions,.tl-emoji-dialog{animation:none!important}}
 body.tl-no-motion .tl-owner-surface i,body.tl-no-motion .tl-owner-surface b,body.tl-no-motion .tl-owner-arrival,body.tl-no-motion .tl-owner-arrival .meta,body.tl-no-motion .tl-owner-arrival p,body.tl-no-motion .tl-owner-arrival .actions,body.tl-no-motion .tl-emoji-dialog{animation:none!important}
@@ -73,3 +73,6 @@ body.tl-no-motion .tl-owner-surface i,body.tl-no-motion .tl-owner-surface b,body
 #labGallery .message{max-width:100%;padding:10px 12px;overflow-wrap:anywhere}#labGallery .message p{margin:5px 0;line-height:1.5}
 
 .tl-emoji-dialog{background:var(--card);color:var(--text);opacity:1}.tl-emoji-dialog.tl-picker-closing{animation:tlPickerClose .16s ease-in both}@keyframes tlPickerClose{from{opacity:1;transform:none}to{opacity:0;transform:translateY(9px)}}
+
+/* Preview has no authenticated workspace wrapper. */
+body:has(#labGallery:not([hidden])) .mobilebar{position:static;margin-top:8px}
