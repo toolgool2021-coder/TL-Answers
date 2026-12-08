@@ -125,3 +125,13 @@ body.tl-no-motion .tl-satin-ribbon,body.tl-no-motion .tl-satin-orb,body.tl-no-mo
 .tl-staff-commands{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:13px}.tl-staff-command{font-size:11px;border-radius:10px;padding:6px 9px}
 .tl-mod-console{display:grid;gap:15px;min-width:0}.tl-mod-console h3{margin:0 0 9px}.tl-mod-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}.tl-mod-stat{padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--border);display:grid;gap:4px}.tl-mod-stat strong{font-size:16px}.tl-mod-stat small{font-size:11px}.tl-mod-user{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}.tl-mod-user>small{margin-left:auto}.tl-mod-user .profile-link{max-width:100%;overflow-wrap:anywhere}.tl-mod-dialog input,.tl-mod-dialog select{margin-bottom:8px}
 @media(prefers-reduced-motion:reduce){.tl-mod-surface i,.tl-mod-surface b,.tl-mod-arrival{animation:none!important}}body.tl-no-motion .tl-mod-surface i,body.tl-no-motion .tl-mod-surface b,body.tl-no-motion .tl-mod-arrival{animation:none!important}
+
+.tl-command-suggestions{flex-shrink:0;max-height:min(30dvh,220px);overflow:auto;display:grid;gap:3px;padding:6px;margin-top:5px;border:1px solid var(--border);border-radius:14px;background:var(--card2);overscroll-behavior:contain;animation:tlCommandAppear .18s ease-out}
+.tl-command-caption{padding:2px 6px;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tl-command-choice{display:flex;align-items:center;gap:10px;min-width:0;text-align:left;padding:7px 8px!important;background:transparent;border:0;border-radius:9px}
+.tl-command-choice strong{flex-shrink:0;color:var(--primary);font-size:12px;overflow-wrap:anywhere;max-width:52%;font-family:ui-monospace,monospace}
+.tl-command-choice small{min-width:0;overflow-wrap:anywhere;font-size:11px}
+.tl-command-choice:hover,.tl-command-choice:focus-visible{background:var(--card)}
+.tl-command-result{max-height:75dvh;overflow:auto}.tl-command-result p{margin:5px 0;padding:8px;border-bottom:1px solid var(--border);font-size:13px}
+@keyframes tlCommandAppear{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.tl-command-suggestions{animation:none}}body.tl-no-motion .tl-command-suggestions{animation:none}
