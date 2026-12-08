@@ -55,7 +55,7 @@ new MutationObserver(schedule).observe(document.documentElement,{subtree:true,ch
 if(document.body)new MutationObserver(schedule).observe(document.body,{attributes:true,attributeFilter:["class"]});
 function emoji(id){if(!Object.hasOwn(catalog,id))return document.createTextNode(":tl_"+id+":");const n=document.createElement("span");n.className="tl-special-emoji tl-vector-emoji";n.setAttribute("role","img");n.setAttribute("aria-label",catalog[id][0]);n.title=catalog[id][0];const svg=document.createElementNS(svgNS,"svg");svg.setAttribute("viewBox","0 0 48 48");svg.setAttribute("aria-hidden","true");const prefix="tle"+(++serial)+"-";svg.innerHTML=art(id).replace(/id="([^"]+)"/g,(_,v)=>`id="${prefix}${v}"`).replace(/url\(#([^)]+)\)/g,(_,v)=>`url(#${prefix}${v})`);n.append(svg);svg.pauseAnimations?.();return watch(n)}
 function renderText(el,text,owner){el.replaceChildren();for(const part of String(text||"").split(/(:tl_[a-z]+:)/g)){const id=part.slice(4,-1);el.append(owner&&/^:tl_[a-z]+:$/.test(part)&&Object.hasOwn(catalog,id)?emoji(id):document.createTextNode(part))}}
-function decorate(node,variant,arrival){node.classList.add("tl-owner-message");node.dataset.tlVariant=variant%3;const surface=document.createElement("span");surface.className="tl-owner-surface";surface.setAttribute("aria-hidden","true");surface.innerHTML='<i></i><b></b>';node.prepend(surface);watch(node);if(arrival){node.classList.add("tl-owner-arrival");setTimeout(()=>node.classList.remove("tl-owner-arrival"),1050)}}
+function decorate(node,variant,arrival){node.classList.add("tl-owner-message");node.dataset.tlVariant=variant%3;const surface=document.createElement("span");surface.className="tl-owner-surface";surface.setAttribute("aria-hidden","true");surface.innerHTML='<i></i><b></b><span class="tl-satin-ribbon"></span><span class="tl-satin-orb"></span><span class="tl-satin-dust"><em></em><em></em><em></em><em></em><em></em></span>';node.prepend(surface);watch(node);if(arrival){node.classList.add("tl-owner-arrival");setTimeout(()=>node.classList.remove("tl-owner-arrival"),1050)}}
 const editors=new WeakMap();
 function rawText(node){if(node.nodeType===3)return node.textContent;if(node.nodeType===11)return [...node.childNodes].map(rawText).join("");if(node.nodeType!==1)return "";if(node.dataset.tlEmoji)return ":tl_"+node.dataset.tlEmoji+":";if(node.tagName==="BR")return "\n";return [...node.childNodes].map(rawText).join("")}
 function caretEnd(el){const s=getSelection();const r=document.createRange();r.selectNodeContents(el);r.collapse(false);s.removeAllRanges();s.addRange(r)}
@@ -71,5 +71,76 @@ const RECENTS="tlOwnerEmojiRecentV2";
 function recent(){try{return JSON.parse(localStorage.getItem(RECENTS)||"[]").filter(id=>Object.hasOwn(catalog,id)).slice(0,12)}catch{return []}}
 function remember(id){try{localStorage.setItem(RECENTS,JSON.stringify([id,...recent().filter(x=>x!==id)].slice(0,12)))}catch{}}
 function picker(input,allowed){if(!allowed()||input.disabled)return;const d=document.createElement("dialog");d.className="tl-status-dialog tl-emoji-dialog";const title=document.createElement("div");title.className="tl-emoji-head";title.innerHTML='<strong>Коллекция OWNER</strong><button type="button" aria-label="Закрыть">×</button>';const close=()=>{if(d.classList.contains("tl-picker-closing"))return;if(reduced()){d.close();return}d.classList.add("tl-picker-closing");setTimeout(()=>{if(d.open)d.close()},160)};title.querySelector("button").onclick=close;d.addEventListener("cancel",e=>{e.preventDefault();close()});const tabs=document.createElement("div");tabs.className="tl-emoji-tabs";const grid=document.createElement("div");grid.className="tl-emoji-grid";let selected="all";const categories=[["all","Все"],["recent","Недавние"],["royal","Золото"],["space","Космос"],["mood","Эмоции"]];function redraw(){grid.replaceChildren();for(const b of tabs.children)b.setAttribute("aria-pressed",String(b.dataset.category===selected));const ids=selected==="recent"?recent():Object.keys(catalog).filter(id=>selected==="all"||catalog[id][1]===selected);for(const id of ids){const b=document.createElement("button");b.type="button";b.title=catalog[id][0];b.setAttribute("aria-label",catalog[id][0]);b.append(emoji(id));b.onclick=()=>{if(!allowed()||input.disabled){d.close();return}const n=emoji(id);n.dataset.tlEmoji=id;n.contentEditable="false";remember(id);d.close();insert(input,n,":tl_"+id+":")};grid.append(b)}if(!ids.length)grid.textContent="Пока пусто"}for(const [id,label] of categories){const b=document.createElement("button");b.type="button";b.dataset.category=id;b.textContent=label;b.onclick=()=>{selected=id;redraw()};tabs.append(b)}d.append(title,tabs,grid);d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)close()}});d.addEventListener("close",()=>{d.remove();focus(input);schedule()});document.body.append(d);redraw();d.showModal()}
-window.TLChatStudio={catalog,emoji,renderText,decorate,composer,picker,setValue,focus,rawText,destroy};
+
+const reactions=["👍","❤️","😂","🫡","🎭","🥺","🥰","🥵","😋","🤓","😭","😊","😤","🤗","🥶","😵‍💫","🫨"];
+const reactionLabels=["Нравится","Сердце","Смех","Салют","Маски","Умоляет","Влюблённость","Жарко","Вкусно","Умник","Слёзы","Улыбка","Возмущение","Объятия","Холодно","Головокружение","Потрясение"];
+const reactionMotion=[
+ [["0", "0", ".55", "-22"],["0","-15","1.25","-14"],["0","-5","1","8"],["0","0","1","0"]],
+ [["0","0",".65","0"],["0","-5","1.35","-5"],["0","-3",".95","3"],["0","-9","1.2","0"]],
+ [["0","0",".8","-14"],["-7","-8","1.15","-21"],["7","-7","1.15","21"],["0","0","1","0"]],
+ [["-12","8",".7","-32"],["0","-10","1.2","0"],["0","-10","1.2","0"],["0","0","1","0"]],
+ [["-12","0",".65","-40"],["0","-12","1.2","14"],["7","0","1","-10"],["0","0","1","0"]],
+ [["0","9",".8","0"],["0","-4","1.18","-5"],["0","1","1","5"],["0","-3","1.05","0"]],
+ [["0","0",".7","-10"],["0","-8","1.25","8"],["-3","-12","1.12","-8"],["0","-4","1","0"]],
+ [["0","5",".85","0"],["-4","-5","1.18","-7"],["4","-11","1.2","7"],["0","0","1","0"]],
+ [["0","0",".7","-15"],["4","-7","1.2","12"],["-4","-4","1.08","-10"],["0","0","1","0"]],
+ [["0","10",".72","0"],["0","-12","1.2","0"],["0","-3","1","0"],["0","0","1","0"]],
+ [["0","-10",".8","0"],["0","0","1.2","0"],["-4","-4","1.1","-5"],["4","4","1","5"]],
+ [["0","8",".8","0"],["0","-11","1.22","-7"],["0","-4","1.05","7"],["0","0","1","0"]],
+ [["-8","0",".9","-10"],["8","-6","1.25","10"],["-8","-3","1.15","-12"],["0","0","1","0"]],
+ [["0","5",".65","0"],["0","-7","1.35","0"],["0","-3","1.12","0"],["0","0","1","0"]],
+ [["-4","0",".9","-8"],["4","-8","1.15","8"],["-4","-4","1.05","-8"],["0","0","1","0"]],
+ [["0","0",".7","-40"],["5","-12","1.2","80"],["-5","-5","1.08","230"],["0","0","1","360"]],
+ [["-9","0",".85","-16"],["9","-9","1.18","16"],["-7","-2","1.08","-12"],["0","0","1","0"]]
+];
+const reactionParticles=["✦","♥","✧","✦","◆","◌","♥","✦","✧","✦","💧","✿","✧","♥","❄","✦","✧"];
+const reactionColors=["#c3fb65","#ff648d","#ffdb65","#e7c47e","#b5a2ff","#9ad9ff","#ff82aa","#ffa05b","#f6d66d","#92d9f7","#78cfff","#ffe19c","#f8a36e","#f8b3cd","#a5e8ff","#c6b6ff","#ffe2a1"];
+let reactionDialog=null,activeBurst=null;
+function burstReaction(item,emoji){
+ if(reduced()||!item.isConnected||typeof item.animate!=="function")return;
+ const idx=reactions.indexOf(emoji);if(idx<0)return;
+ activeBurst?.remove();const rect=item.getBoundingClientRect(),clip=item.closest(".chatbox")?.getBoundingClientRect();
+ if(!clip)return;
+ const top=Math.max(rect.top,clip.top),bottom=Math.min(rect.bottom,clip.bottom);
+ if(bottom-top<24)return;
+ const layer=document.createElement("div");layer.className="tl-reaction-burst";layer.setAttribute("aria-hidden","true");
+ Object.assign(layer.style,{left:rect.left+"px",top:top+"px",width:rect.width+"px",height:(bottom-top)+"px",borderRadius:getComputedStyle(item).borderRadius});
+ layer.style.setProperty("--reaction-color",reactionColors[idx]);document.body.append(layer);activeBurst=layer;
+ const center=document.createElement("span");center.className="tl-reaction-burst-main";center.textContent=emoji;layer.append(center);
+ const timings=[0,.26,.55,.77];const frames=reactionMotion[idx].map((v,i)=>({offset:timings[i],transform:"translate("+v[0]+"px,"+v[1]+"px) scale("+v[2]+") rotate("+v[3]+"deg)",opacity:i===0?.25:1}));frames.push({offset:1,transform:"translate(0,-12px) scale(.65)",opacity:0});
+ const duration=850+(idx%4)*90;center.animate(frames,{duration,easing:"cubic-bezier(.2,.65,.35,1)",fill:"forwards"});
+ for(let i=0;i<7;i++){const p=document.createElement("span");p.className="tl-reaction-particle";p.textContent=reactionParticles[idx];layer.append(p);
+ const angle=(i*2.399+idx*.31),distance=24+(i%3)*13,dx=Math.cos(angle)*distance,dy=Math.sin(angle)*distance;const falling=idx===10||idx===14;const spin=idx===15||idx===16;
+ p.animate([{opacity:0,transform:"translate(0,0) scale(.3)"},{offset:.2,opacity:.9,transform:"translate("+dx*.35+"px,"+dy*.35+"px) scale(1)"},{opacity:0,transform:"translate("+dx+"px,"+(falling?Math.abs(dy)+13:dy-7)+"px) rotate("+(spin?240:45)+"deg) scale(.4)"}],{duration:duration-100,delay:i*24,fill:"both",easing:"ease-out"})}
+ const cleanup=()=>{layer.remove();if(activeBurst===layer)activeBurst=null;window.removeEventListener("scroll",cleanup,true);window.removeEventListener("resize",cleanup)};
+ window.addEventListener("scroll",cleanup,true);window.addEventListener("resize",cleanup);setTimeout(cleanup,duration+180)
+}
+function closeReactions(){if(reactionDialog?.open)reactionDialog.close()}
+function openReactions(item,current,choose){
+ if(!item.isConnected)return;closeReactions();
+ const d=document.createElement("dialog");reactionDialog=d;d.className="tl-reaction-dialog";d.setAttribute("aria-label","Реакции");
+ const header=document.createElement("div");header.className="tl-reaction-head";header.textContent="Реакции";const x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Закрыть реакции");x.onclick=()=>d.close();header.append(x);
+ const grid=document.createElement("div");grid.className="tl-reaction-grid";
+ reactions.forEach((emoji,i)=>{const b=document.createElement("button");b.type="button";b.textContent=emoji;b.title=reactionLabels[i];b.setAttribute("aria-label",reactionLabels[i]+" "+emoji);b.setAttribute("aria-pressed",String(current()===emoji));b.onclick=()=>{d.close();choose(emoji)};grid.append(b)});
+ d.append(header,grid);d.addEventListener("click",e=>{if(e.target===d){const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()}});
+ d.addEventListener("close",()=>{d.remove();if(reactionDialog===d)reactionDialog=null});document.body.append(d);d.showModal();
+ const rect=item.getBoundingClientRect(),w=d.offsetWidth,h=d.offsetHeight,v=window.visualViewport,top=v?.offsetTop||0,bottom=top+(v?.height||innerHeight),left=v?.offsetLeft||0,right=left+(v?.width||innerWidth);
+ const above=rect.top-h-8;d.style.left=Math.max(left+8,Math.min(rect.left+(rect.width-w)/2,right-w-8))+"px";
+ d.style.top=Math.max(top+8,Math.min(above>=top+8?above:rect.bottom+8,bottom-h-8))+"px";
+}
+function bindReactions(item,current,choose){
+ item.classList.add("tl-reactable");item.tabIndex=0;item.setAttribute("aria-description","Удерживайте сообщение или нажмите Shift+F10 для выбора реакции");
+ let timer=0,sx=0,sy=0,pointer=null,fired=false,suppressUntil=0;
+ const stop=()=>{clearTimeout(timer);timer=0;pointer=null};
+ const trigger=()=>{fired=true;suppressUntil=performance.now()+650;stop();openReactions(item,current,choose)};
+ const interactive=e=>e.target.closest("button,a,input,textarea,summary,details,.tl-message-menu");
+ item.addEventListener("pointerdown",e=>{if(e.button!==0||interactive(e))return;stop();fired=false;pointer=e.pointerId;sx=e.clientX;sy=e.clientY;timer=setTimeout(trigger,470)});
+ item.addEventListener("pointermove",e=>{if(e.pointerId===pointer&&Math.hypot(e.clientX-sx,e.clientY-sy)>10)stop()});
+ for(const type of ["pointerup","pointercancel","pointerleave","lostpointercapture"])item.addEventListener(type,stop);
+ item.addEventListener("contextmenu",e=>{if(interactive(e))return;e.preventDefault();stop();if(!fired&&performance.now()>suppressUntil)trigger()});
+ item.addEventListener("click",e=>{if(performance.now()<suppressUntil){e.preventDefault();e.stopImmediatePropagation()}},true);
+ item.addEventListener("keydown",e=>{if(e.target===item&&(e.key==="ContextMenu"||(e.shiftKey&&e.key==="F10"))){e.preventDefault();trigger()}});
+}
+
+window.TLChatStudio={catalog,emoji,renderText,decorate,composer,picker,setValue,focus,rawText,destroy,reactions,bindReactions,burstReaction,closeReactions};
 })();

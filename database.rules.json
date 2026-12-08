@@ -161,7 +161,7 @@
         "$author": {
           "$uid": {
             ".write": "(auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true) && auth.uid === $uid && root.child('chat').child($slot).child($author).exists()",
-            ".validate": "newData.val() === '👍' || newData.val() === '❤️' || newData.val() === '😂'"
+            ".validate": "newData.val() === '👍' || newData.val() === '❤️' || newData.val() === '😂' || newData.val() === '🫡' || newData.val() === '🎭' || newData.val() === '🥺' || newData.val() === '🥰' || newData.val() === '🥵' || newData.val() === '😋' || newData.val() === '🤓' || newData.val() === '😭' || newData.val() === '😊' || newData.val() === '😤' || newData.val() === '🤗' || newData.val() === '🥶' || newData.val() === '😵‍💫' || newData.val() === '🫨'"
           }
         }
       }
