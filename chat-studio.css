@@ -71,3 +71,5 @@
 body.tl-no-motion .tl-owner-surface i,body.tl-no-motion .tl-owner-surface b,body.tl-no-motion .tl-owner-arrival,body.tl-no-motion .tl-owner-arrival .meta,body.tl-no-motion .tl-owner-arrival p,body.tl-no-motion .tl-owner-arrival .actions,body.tl-no-motion .tl-emoji-dialog{animation:none!important}
 
 #labGallery .message{max-width:100%;padding:10px 12px;overflow-wrap:anywhere}#labGallery .message p{margin:5px 0;line-height:1.5}
+
+.tl-emoji-dialog{background:var(--card);color:var(--text);opacity:1}.tl-emoji-dialog.tl-picker-closing{animation:tlPickerClose .16s ease-in both}@keyframes tlPickerClose{from{opacity:1;transform:none}to{opacity:0;transform:translateY(9px)}}
