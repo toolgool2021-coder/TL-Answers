@@ -142,6 +142,6 @@ function bindReactions(item,current,choose){
  item.addEventListener("keydown",e=>{if(e.target===item&&(e.key==="ContextMenu"||(e.shiftKey&&e.key==="F10"))){e.preventDefault();trigger()}});
 }
 
-function decorateMod(node,arrival){node.classList.add("tl-mod-message");const surface=document.createElement("span");surface.className="tl-mod-surface";surface.setAttribute("aria-hidden","true");surface.innerHTML='<i></i><b></b>';node.prepend(surface);watch(node);if(arrival){node.classList.add("tl-mod-arrival");setTimeout(()=>node.classList.remove("tl-mod-arrival"),750)}}
+function decorateMod(node,arrival){node.classList.add("tl-mod-message");const surface=document.createElement("span");surface.className="tl-mod-surface";surface.setAttribute("aria-hidden","true");surface.innerHTML='<i class="tl-mod-wave"></i><b class="tl-mod-field"></b><span class="tl-mod-circuit"><em></em><em></em><em></em></span><span class="tl-mod-edge"></span>';node.prepend(surface);watch(node);if(arrival){node.classList.add("tl-mod-arrival");setTimeout(()=>node.classList.remove("tl-mod-arrival"),1000)}}
 window.TLChatStudio={watch,catalog,emoji,renderText,decorate,decorateMod,composer,picker,setValue,focus,rawText,destroy,reactions,bindReactions,burstReaction,closeReactions};
 })();
