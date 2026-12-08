@@ -7,7 +7,7 @@
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2')",
         ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending' && newData.child('avatar').val() === '' && newData.child('joinedAt').val() === now)",
-        ".validate": "newData.hasChildren(['name','status']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'approved' || newData.child('status').val() === 'rejected' || newData.child('status').val() === 'banned')",
+        ".validate": "newData.hasChildren(['name','status']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'approved' || newData.child('status').val() === 'rejected' || newData.child('status').val() === 'banned' || newData.child('status').val() === 'removed')",
         "name": {
           ".write": "auth != null && auth.uid === $uid && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || data.parent().child('status').val() === 'approved')",
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80",
@@ -15,7 +15,7 @@
         },
         "status": {
           ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
-          ".validate": "newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'rejected' || newData.val() === 'banned'"
+          ".validate": "newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'rejected' || newData.val() === 'banned' || newData.val() === 'removed'"
         },
         "avatar": {
           ".write": "auth != null && auth.uid === $uid && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || data.parent().child('status').val() === 'approved')",
@@ -32,6 +32,12 @@
         "mutedUntil": {
           ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
           ".validate": "newData.isNumber() && newData.val() > 0"
+        },
+        "statusReason": {
+          ".validate": "newData.isString() && newData.val().length <= 1000"
+        },
+        "statusChangedAt": {
+          ".validate": "newData.isNumber()"
         }
       }
     },
