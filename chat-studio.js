@@ -142,5 +142,6 @@ function bindReactions(item,current,choose){
  item.addEventListener("keydown",e=>{if(e.target===item&&(e.key==="ContextMenu"||(e.shiftKey&&e.key==="F10"))){e.preventDefault();trigger()}});
 }
 
-window.TLChatStudio={catalog,emoji,renderText,decorate,composer,picker,setValue,focus,rawText,destroy,reactions,bindReactions,burstReaction,closeReactions};
+function decorateMod(node,arrival){node.classList.add("tl-mod-message");const surface=document.createElement("span");surface.className="tl-mod-surface";surface.setAttribute("aria-hidden","true");surface.innerHTML='<i></i><b></b>';node.prepend(surface);watch(node);if(arrival){node.classList.add("tl-mod-arrival");setTimeout(()=>node.classList.remove("tl-mod-arrival"),750)}}
+window.TLChatStudio={catalog,emoji,renderText,decorate,decorateMod,composer,picker,setValue,focus,rawText,destroy,reactions,bindReactions,burstReaction,closeReactions};
 })();

@@ -106,3 +106,22 @@ body:has(#labGallery:not([hidden])) .mobilebar{position:static;margin-top:8px}
 @keyframes tlReactionOpen{from{opacity:0;transform:translateY(5px) scale(.96)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.tl-satin-ribbon,.tl-satin-orb,.tl-satin-dust em,.tl-reaction-dialog{animation:none!important}}
 body.tl-no-motion .tl-satin-ribbon,body.tl-no-motion .tl-satin-orb,body.tl-no-motion .tl-satin-dust em,body.tl-no-motion .tl-reaction-dialog{animation:none!important}
+
+/* Role-specific publication and moderator styling. */
+.post.tl-owner-message{position:relative;isolation:isolate;overflow:hidden;border-radius:23px;border-color:#bb93575c;color:#fff3dc;background:radial-gradient(ellipse at 92% 0,#a56c2b30,transparent 57%),linear-gradient(155deg,#342a1e,#211d18 62%);box-shadow:inset 0 1px 0 #ffe3b21c}
+.post.tl-owner-message h3{color:#fff0d4}.post.tl-owner-message .meta{color:#d5c5ab}.post.tl-owner-message .meta:after{content:none}.post.tl-owner-message .posthead{gap:8px;flex-wrap:wrap}
+.tl-mod-nick{color:#76dacc;font-weight:780}.tl-mod-badge{width:19px;height:19px;display:inline-flex;align-items:center;color:#79dbd4;flex-shrink:0}.tl-mod-badge svg{width:100%;height:100%;filter:drop-shadow(0 0 3px #77ded84a)}
+.message.tl-mod-message,.post.tl-mod-message{position:relative;isolation:isolate;overflow:hidden;border:1px solid #62c9bf48;background:linear-gradient(135deg,#163034,#182728 56%,#1b2422);color:#e2f7f4;box-shadow:inset 0 1px 0 #9ae9dc16}
+.message.tl-mod-message{border-radius:18px 18px 18px 7px}.message.mine.tl-mod-message{border-radius:18px 18px 7px 18px}.post.tl-mod-message{border-radius:20px}
+.tl-mod-message .meta:after{content:"MOD";font-size:9px;letter-spacing:1.4px;font-weight:750;margin-left:auto;color:#9ce4dc;border-radius:5px;padding:2px 6px;background:#75d4cf17}.post.tl-mod-message .meta:after{content:none}.tl-mod-message small,.tl-mod-message .meta{color:#a5c5c2}
+.tl-mod-surface{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden;border-radius:inherit}
+.tl-mod-surface i{position:absolute;inset:0;background:linear-gradient(145deg,transparent 35%,#86dcd619 49%,transparent 62%);transform:translateX(-100%);animation:tlModSweep 9s linear infinite;animation-play-state:paused}
+.tl-mod-surface b{position:absolute;right:0;top:0;width:65px;height:65px;background:radial-gradient(ellipse at 100% 0,#73cbd72a,transparent 68%);animation:tlModBeacon 5s ease-in-out infinite;animation-play-state:paused}
+.tl-mod-message.tl-in-view .tl-mod-surface i,.tl-mod-message.tl-in-view .tl-mod-surface b{animation-play-state:running}
+.tl-mod-arrival{animation:tlModEntry .46s cubic-bezier(.2,.8,.2,1) both}
+@keyframes tlModSweep{0%,48%{transform:translateX(-100%)}75%,100%{transform:translateX(100%)}}@keyframes tlModBeacon{50%{opacity:.35}}@keyframes tlModEntry{from{opacity:0;transform:translateX(-6px);clip-path:inset(0 10% 0 0 round 18px)}to{opacity:1;transform:none;clip-path:inset(0 round 18px)}}
+.tl-mod-dialog{border:1px solid #68c7bd80!important;box-shadow:0 15px 45px #061c2644}.tl-mod-banner{padding:16px;margin:0 0 12px;border-radius:14px;background:linear-gradient(115deg,#15343a,#265452,#172e38);color:#a8f5e7;font-size:11px;font-weight:800;letter-spacing:2px;text-align:left}
+.tl-mod-signature{padding:9px;color:#7ed9ce;font-size:12px}.tl-mod-avatar{outline:2px solid #77d9ce;outline-offset:2px}.tl-mod-role-button{color:#79dace!important;border-color:#64c6b956!important}
+.tl-staff-commands{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:13px}.tl-staff-command{font-size:11px;border-radius:10px;padding:6px 9px}
+.tl-mod-console{display:grid;gap:15px;min-width:0}.tl-mod-console h3{margin:0 0 9px}.tl-mod-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}.tl-mod-stat{padding:10px;border-radius:12px;background:var(--card2);border:1px solid var(--border);display:grid;gap:4px}.tl-mod-stat strong{font-size:16px}.tl-mod-stat small{font-size:11px}.tl-mod-user{display:flex;align-items:center;gap:7px;padding:8px 0;border-bottom:1px solid var(--border);flex-wrap:wrap}.tl-mod-user>small{margin-left:auto}.tl-mod-user .profile-link{max-width:100%;overflow-wrap:anywhere}.tl-mod-dialog input,.tl-mod-dialog select{margin-bottom:8px}
+@media(prefers-reduced-motion:reduce){.tl-mod-surface i,.tl-mod-surface b,.tl-mod-arrival{animation:none!important}}body.tl-no-motion .tl-mod-surface i,body.tl-no-motion .tl-mod-surface b,body.tl-no-motion .tl-mod-arrival{animation:none!important}

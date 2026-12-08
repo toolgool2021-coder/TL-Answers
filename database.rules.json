@@ -45,7 +45,9 @@
       ".read": "auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')",
       ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
       ".validate": "newData.hasChildren(['chatEnabled','maintenance','cooldownMs']) && newData.child('chatEnabled').isBoolean() && newData.child('maintenance').isBoolean() && (newData.child('cooldownMs').val() === 5000 || newData.child('cooldownMs').val() === 6000 || newData.child('cooldownMs').val() === 7000 || newData.child('cooldownMs').val() === 8000 || newData.child('cooldownMs').val() === 9000 || newData.child('cooldownMs').val() === 10000)",
-      "chatEnabled": {},
+      "chatEnabled": {
+        ".write": "(auth != null && auth.uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('badges').child(auth.uid).val() === 'moderator' && root.child('settings').child('maintenance').val() !== true) && newData.isBoolean()"
+      },
       "maintenance": {},
       "cooldownMs": {},
       "$other": {
@@ -58,8 +60,8 @@
         "time"
       ],
       "$post": {
-        ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
-        ".validate": "newData.hasChildren(['title','subject','category','body','pinned','createdBy','time','updatedAt']) && newData.child('createdBy').val() === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && newData.child('title').isString() && newData.child('title').val().length > 0 && newData.child('title').val().length <= 120 && newData.child('subject').isString() && newData.child('subject').val().length > 0 && newData.child('subject').val().length <= 60 && newData.child('body').isString() && newData.child('body').val().length > 0 && newData.child('body').val().length <= 15000 && newData.child('category').isString() && newData.child('category').val().length <= 60 && newData.child('pinned').isBoolean() && newData.child('time').isNumber() && newData.child('updatedAt').isNumber()",
+        ".write": "(auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') || ((auth != null && auth.uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('badges').child(auth.uid).val() === 'moderator' && root.child('settings').child('maintenance').val() !== true) && ((!data.exists() && newData.exists() && newData.child('createdBy').val() === auth.uid) || (data.exists() && data.child('createdBy').val() === auth.uid && (!newData.exists() || newData.child('createdBy').val() === auth.uid))))",
+        ".validate": "newData.hasChildren(['title','subject','category','body','pinned','createdBy','time','updatedAt']) && newData.child('createdBy').isString() && (data.exists() ? newData.child('createdBy').val() === data.child('createdBy').val() : newData.child('createdBy').val() === auth.uid) && newData.child('title').isString() && newData.child('title').val().length > 0 && newData.child('title').val().length <= 120 && newData.child('subject').isString() && newData.child('subject').val().length > 0 && newData.child('subject').val().length <= 60 && newData.child('body').isString() && newData.child('body').val().length > 0 && newData.child('body').val().length <= 15000 && newData.child('category').isString() && newData.child('category').val().length <= 60 && newData.child('pinned').isBoolean() && newData.child('time').isNumber() && newData.child('updatedAt').isNumber() && ((auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') || newData.child('pinned').val() === false)",
         "title": {},
         "subject": {},
         "category": {},
@@ -80,7 +82,10 @@
         "$other": {
           ".validate": false
         },
-        ".read": "(auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)"
+        ".read": "(auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)",
+        "authorName": {
+          ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80 && (newData.val() === root.child('users').child(newData.parent().child('createdBy').val()).child('name').val() || (newData.parent().child('createdBy').val() === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && newData.val() === 'Toolgool') || (data.exists() && newData.val() === data.val()))"
+        }
       }
     },
     "saved": {
@@ -137,7 +142,7 @@
       ".read": "(auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)",
       "$slot": {
         "$uid": {
-          ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || (((auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)) && root.child('settings').child('chatEnabled').val() !== false && auth.uid === $uid && (root.child('users').child(auth.uid).child('mutedUntil').val() === null || root.child('users').child(auth.uid).child('mutedUntil').val() <= now) && !data.exists() && newData.exists() && $slot === ((now - now % (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) + '') && (!root.child('chat').child(((now - now % (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) - (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) + '').child(auth.uid).exists() || now - root.child('chat').child(((now - now % (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) - (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) + '').child(auth.uid).child('time').val() >= (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)))",
+          ".write": "(auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || (((auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)) && (root.child('settings').child('chatEnabled').val() !== false || (auth != null && auth.uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('badges').child(auth.uid).val() === 'moderator' && root.child('settings').child('maintenance').val() !== true)) && auth.uid === $uid && (root.child('users').child(auth.uid).child('mutedUntil').val() === null || root.child('users').child(auth.uid).child('mutedUntil').val() <= now) && (root.child('moderationMutes').child(auth.uid).child('until').val() === null || root.child('moderationMutes').child(auth.uid).child('until').val() <= now) && !data.exists() && newData.exists() && $slot === ((now - now % (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) + '') && (!root.child('chat').child(((now - now % (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) - (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) + '').child(auth.uid).exists() || now - root.child('chat').child(((now - now % (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) - (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)) + '').child(auth.uid).child('time').val() >= (root.child('settings').child('cooldownMs').val() >= 5000 && root.child('settings').child('cooldownMs').val() <= 10000 ? root.child('settings').child('cooldownMs').val() : 5000)))) || ((auth != null && auth.uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('badges').child(auth.uid).val() === 'moderator' && root.child('settings').child('maintenance').val() !== true) && $uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && $uid !== auth.uid && root.child('badges').child($uid).val() !== 'moderator' && data.exists() && !newData.exists())",
           ".validate": "newData.hasChildren(['uid','name','text','time']) && newData.child('uid').val() === $uid && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && newData.child('name').val() === (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && !root.child('users').child(auth.uid).child('name').exists() ? 'OWNER' : root.child('users').child(auth.uid).child('name').val()) && newData.child('text').isString() && newData.child('text').val().length > 0 && newData.child('text').val().length <= 500 && newData.child('time').val() === now",
           "uid": {},
           "name": {},
@@ -169,8 +174,8 @@
     "adminLog": {
       ".read": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
       "$id": {
-        ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && !data.exists() && newData.exists()",
-        ".validate": "newData.hasChildren(['action','target','time','uid']) && newData.child('uid').val() === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && newData.child('action').isString() && newData.child('action').val().length <= 80 && newData.child('target').isString() && newData.child('target').val().length <= 150 && newData.child('time').val() === now",
+        ".write": "(((auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') || (auth != null && auth.uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('badges').child(auth.uid).val() === 'moderator' && root.child('settings').child('maintenance').val() !== true))) && !data.exists() && newData.exists()",
+        ".validate": "newData.hasChildren(['action','target','time','uid']) && newData.child('uid').val() === auth.uid && newData.child('action').isString() && newData.child('action').val().length <= 80 && newData.child('target').isString() && newData.child('target').val().length <= 150 && newData.child('time').val() === now && ((auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') || newData.child('action').val() === 'mute' || newData.child('action').val() === 'unmute' || newData.child('action').val() === 'delete_message' || newData.child('action').val() === 'chat_toggle' || newData.child('action').val() === 'create_post' || newData.child('action').val() === 'edit_post' || newData.child('action').val() === 'delete_post')",
         "action": {},
         "target": {},
         "time": {},
@@ -184,7 +189,7 @@
       ".read": "auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')",
       "$uid": {
         ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
-        ".validate": "newData.val() === 'vip'"
+        ".validate": "$uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && (newData.val() === 'vip' || (newData.val() === 'moderator' && root.child('users').child($uid).child('status').val() === 'approved'))"
       }
     },
     "comments": {
@@ -232,6 +237,21 @@
           "$other": {
             ".validate": false
           }
+        }
+      }
+    },
+    "moderationMutes": {
+      ".read": "((auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') || (auth != null && auth.uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('badges').child(auth.uid).val() === 'moderator' && root.child('settings').child('maintenance').val() !== true))",
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "(auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') && $uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || ((auth != null && auth.uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && root.child('users').child(auth.uid).child('status').val() === 'approved' && root.child('badges').child(auth.uid).val() === 'moderator' && root.child('settings').child('maintenance').val() !== true) && $uid !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2' && $uid !== auth.uid && root.child('users').child($uid).child('status').val() === 'approved' && root.child('badges').child($uid).val() !== 'moderator' && (!data.exists() || data.child('by').val() !== 'dLMJYKdfMoZUMYOablhE8uMn2HB2') && (!newData.exists() || newData.child('by').val() === auth.uid))",
+        ".validate": "newData.hasChildren(['until','by','name','reason']) && newData.child('until').isNumber() && newData.child('until').val() > now && newData.child('until').val() <= now + 86460000 && newData.child('by').val() === auth.uid && newData.child('name').isString() && newData.child('name').val().length <= 80 && newData.child('reason').isString() && newData.child('reason').val().length <= 200",
+        "until": {},
+        "by": {},
+        "name": {},
+        "reason": {},
+        "$other": {
+          ".validate": false
         }
       }
     }
