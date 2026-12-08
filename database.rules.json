@@ -6,8 +6,8 @@
       ".read": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
       "$uid": {
         ".read": "auth != null && (auth.uid === $uid || auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2')",
-        ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending' && newData.child('avatar').val() === '' && newData.child('joinedAt').val() === now)",
-        ".validate": "newData.hasChildren(['name','status']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'approved' || newData.child('status').val() === 'rejected' || newData.child('status').val() === 'banned' || newData.child('status').val() === 'removed')",
+        ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || (auth != null && auth.uid === $uid && !data.exists() && newData.child('status').val() === 'pending' && newData.child('avatar').val() === '' && newData.child('joinedAt').val() === now) || (auth != null && auth.uid === $uid && (data.child('status').val() === 'resubmit' || (data.child('status').val() === 'pending' && data.child('statusReason').isString() && data.child('statusReason').val().length > 0)) && newData.child('status').val() === 'pending' && newData.child('avatar').val() === '' && newData.child('joinedAt').val() === now && !newData.child('statusReason').exists() && !newData.child('statusChangedAt').exists() && !newData.child('mutedUntil').exists())",
+        ".validate": "newData.hasChildren(['name','status']) && newData.child('name').isString() && newData.child('name').val().length > 0 && newData.child('name').val().length <= 80 && (newData.child('status').val() === 'pending' || newData.child('status').val() === 'approved' || newData.child('status').val() === 'rejected' || newData.child('status').val() === 'banned' || newData.child('status').val() === 'removed' || newData.child('status').val() === 'resubmit')",
         "name": {
           ".write": "auth != null && auth.uid === $uid && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || data.parent().child('status').val() === 'approved')",
           ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 80",
@@ -15,7 +15,7 @@
         },
         "status": {
           ".write": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
-          ".validate": "newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'rejected' || newData.val() === 'banned' || newData.val() === 'removed'"
+          ".validate": "newData.val() === 'pending' || newData.val() === 'approved' || newData.val() === 'rejected' || newData.val() === 'banned' || newData.val() === 'removed' || newData.val() === 'resubmit'"
         },
         "avatar": {
           ".write": "auth != null && auth.uid === $uid && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || data.parent().child('status').val() === 'approved')",
