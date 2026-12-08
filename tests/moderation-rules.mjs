@@ -40,5 +40,11 @@ const slot=String(Math.floor(Date.now()/10000)*10000),path='botCommands/'+slot+'
 await assertFails(set(ref(db(U),path),{kind:'reg',actor:'Member',time:serverTimestamp(),joinedAt:123}));
 await assertSucceeds(set(ref(db(U),path),{kind:'reg',actor:'Member',time:serverTimestamp(),joinedAt:1700000000000}));
 await assertFails(set(ref(db(U),path),{kind:'stat_me',actor:'Member',time:serverTimestamp(),count:1,people:0}));
+const clear=()=>({chat:null,chatReactions:null,botCommands:null,chatClear:{actorUid:O,actor:'Toolgool',time:serverTimestamp()}});
+await assertFails(update(ref(db(M)),clear()));await assertFails(update(ref(db(U)),clear()));
+await assertFails(set(ref(db(O),'chatClear'),clear().chatClear));
+await assertSucceeds(update(ref(db(O)),clear()));
+await assertSucceeds(get(ref(db(U),'chatClear')));
+await env.withSecurityRulesDisabled(async ctx=>{const root=(await get(ref(ctx.database()))).val();if(root.chat||root.chatReactions||root.botCommands||!root.botModeration||!root.posts||!root.users)throw Error('Clear scope incorrect')});
 console.log('Firebase emulator: role protection, atomic notifications, bot identity and account date passed.');
 }finally{await env.cleanup()}

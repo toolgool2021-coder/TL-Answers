@@ -158,7 +158,8 @@
             ".validate": false
           }
         }
-      }
+      },
+      ".write": "(auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') && !newData.exists()"
     },
     "chatReactions": {
       ".read": "(auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)",
@@ -169,7 +170,8 @@
             ".validate": "newData.val() === '👍' || newData.val() === '❤️' || newData.val() === '😂' || newData.val() === '🫡' || newData.val() === '🎭' || newData.val() === '🥺' || newData.val() === '🥰' || newData.val() === '🥵' || newData.val() === '😋' || newData.val() === '🤓' || newData.val() === '😭' || newData.val() === '😊' || newData.val() === '😤' || newData.val() === '🤗' || newData.val() === '🥶' || newData.val() === '😵‍💫' || newData.val() === '🫨'"
           }
         }
-      }
+      },
+      ".write": "(auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') && !newData.exists()"
     },
     "adminLog": {
       ".read": "auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2'",
@@ -282,7 +284,8 @@
             ".validate": false
           }
         }
-      }
+      },
+      ".write": "(auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') && !newData.exists()"
     },
     "botModeration": {
       ".read": "(auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)",
@@ -314,6 +317,17 @@
         "$other": {
           ".validate": false
         }
+      }
+    },
+    "chatClear": {
+      ".read": "(auth != null && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('users').child(auth.uid).child('status').val() === 'approved')) && (auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2' || root.child('settings').child('maintenance').val() !== true)",
+      ".write": "(auth != null && auth.uid === 'dLMJYKdfMoZUMYOablhE8uMn2HB2') && newData.exists()",
+      ".validate": "newData.hasChildren(['actorUid','actor','time']) && newData.child('actorUid').val() === auth.uid && newData.child('actor').val() === 'Toolgool' && newData.child('time').val() === now && (!data.exists() || newData.child('time').val() > data.child('time').val()) && !newData.parent().child('chat').exists() && !newData.parent().child('chatReactions').exists() && !newData.parent().child('botCommands').exists()",
+      "actorUid": {},
+      "actor": {},
+      "time": {},
+      "$other": {
+        ".validate": false
       }
     }
   }

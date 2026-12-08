@@ -280,3 +280,22 @@ body.tl-no-motion .tl-quote-gold-flow:before,body.tl-no-motion .tl-quote-gold-fl
 .tl-mod-profile-footer{display:flex;align-items:center;gap:7px;color:var(--muted);font-size:11px;padding:7px 4px}.tl-mod-profile-footer .tl-mod-glyph{color:#85d9d1}
 @media(prefers-reduced-motion:reduce){.tl-mod-contour i,.tl-mod-avatar-ring>*,.tl-mod-signal-dots i,.tl-mod-profile-dialog[open] .tl-mod-identity,.tl-mod-profile-dialog[open] .tl-mod-avatar-stage,.tl-mod-profile-dialog[open] .tl-mod-identity-copy,.tl-mod-profile-dialog[open] .tl-mod-permission,.tl-mod-profile-dialog[open] .tl-mod-profile-footer,.tl-mod-profile-dialog[open] .tl-profile-close{animation:none!important}}
 body.tl-no-motion .tl-mod-contour i,body.tl-no-motion .tl-mod-avatar-ring>*,body.tl-no-motion .tl-mod-signal-dots i,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-identity,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-avatar-stage,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-identity-copy,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-permission,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-mod-profile-footer,body.tl-no-motion .tl-mod-profile-dialog[open] .tl-profile-close{animation:none!important}
+
+/* Lumen avatar: animated mechanical assembly, antenna signals and face scan. */
+.tl-bot-mark{width:42px;height:42px;overflow:hidden}.tl-bot-mark svg{width:38px;height:38px;overflow:hidden}
+.tl-bot-mark .tl-bot-body{transform-box:fill-box;transform-origin:center;animation:tlRobotFloat 4.8s ease-in-out infinite;animation-play-state:paused}
+.tl-bot-mark .tl-bot-orbit{transform-origin:20px 20px;animation:tlRobotOrbit 8s linear infinite;animation-play-state:paused}
+.tl-bot-mark .tl-bot-antenna{transform-box:fill-box;transform-origin:bottom center;animation:tlRobotAntenna 4.8s ease-in-out infinite;animation-play-state:paused}
+.tl-bot-mark .tl-bot-ping{transform-box:fill-box;transform-origin:center;animation:tlRobotPing 3.2s ease-out infinite;animation-play-state:paused}
+.tl-bot-mark .tl-bot-ear-left,.tl-bot-mark .tl-bot-ear-right{transform-box:fill-box;transform-origin:center;animation:tlRobotEar 4.8s ease-in-out infinite;animation-play-state:paused}.tl-bot-mark .tl-bot-ear-right{animation-delay:-.18s}
+.tl-bot-mark .tl-bot-eyes{animation:tlRobotLook 4.8s ease-in-out infinite;animation-play-state:paused}
+.tl-bot-mark .tl-bot-face-scan{animation:tlRobotScan 4.8s ease-in-out infinite;animation-play-state:paused}
+.tl-bot-message.tl-in-view .tl-bot-mark svg g,.tl-bot-message.tl-in-view .tl-bot-mark .tl-bot-ping,.tl-bot-message.tl-in-view .tl-bot-mark .tl-bot-face-scan{animation-play-state:running}
+@keyframes tlRobotFloat{0%,100%{transform:translateY(0)}25%{transform:translateY(-2px) rotate(-4deg)}55%{transform:translateY(0) rotate(3deg)}75%{transform:translateY(-1px)}}
+@keyframes tlRobotOrbit{to{transform:rotate(360deg)}}@keyframes tlRobotAntenna{0%,100%{transform:rotate(0)}25%{transform:rotate(12deg)}55%{transform:rotate(-10deg)}70%{transform:rotate(0)}}
+@keyframes tlRobotPing{0%,16%{opacity:0;transform:scale(.5)}22%{opacity:.85}65%,100%{opacity:0;transform:scale(1.6)}}
+@keyframes tlRobotEar{0%,100%{transform:translateX(0)}35%{transform:translateY(-1px) scaleY(.8)}55%{transform:translateY(1px) scaleY(1.1)}}
+@keyframes tlRobotLook{0%,100%{transform:translateX(0) scaleY(1)}22%{transform:translateX(-1.4px)}45%{transform:translateX(1.4px)}62%{transform:translateX(0) scaleY(1)}65%{transform:translateX(0) scaleY(.15)}69%{transform:translateX(0) scaleY(1)}}
+@keyframes tlRobotScan{0%,70%,100%{opacity:0;transform:translateY(0)}76%{opacity:.7}88%{opacity:.35;transform:translateY(9px)}94%{opacity:0;transform:translateY(9px)}}
+.tl-clear-dialog{box-sizing:border-box;width:min(92vw,380px);max-width:92vw}.tl-clear-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.tl-clear-heading strong{font-size:18px}.tl-clear-heading code{font-size:12px;color:var(--muted)}.tl-clear-dialog p{font-size:13px;line-height:1.5}.tl-clear-dialog small{display:block;margin-bottom:12px;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.tl-bot-mark svg *{animation:none!important}}body.tl-no-motion .tl-bot-mark svg *{animation:none!important}
