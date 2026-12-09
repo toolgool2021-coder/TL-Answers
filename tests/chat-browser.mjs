@@ -227,9 +227,9 @@ for(const width of [320,360,390,430]){
  const page=await browser.newPage({viewport:{width,height:760},isMobile:true,hasTouch:true,deviceScaleFactor:1});await page.route('https://**/*',r=>r.abort());
  const errors=[];page.on('pageerror',e=>errors.push(String(e)));await page.goto('http://127.0.0.1:'+port+'/index.html?fixture=1');await page.waitForFunction(()=>!!window.__tlTest);await page.evaluate(()=>window.__tlTest.enter(false));await page.locator('#chatItems .tl-owner-message').first().waitFor();
  const msg=page.locator('#chatItems .tl-owner-message').first();await msg.scrollIntoViewIfNeeded();assert.equal(await msg.locator(':scope > .tl-sovereign-contour').count(),1);
- await msg.locator('.tl-owner-link').click();const profile=page.locator('.tl-sovereign-dialog');await profile.waitFor();await profile.locator('.tl-sovereign-identity').waitFor();assert.equal(await profile.locator('.tl-sovereign-avatar-crest svg').count(),1);assert.equal(await profile.locator('.tl-sovereign-orbits i').count(),3);await page.waitForTimeout(1000);
+ await msg.locator('.tl-owner-link').click();const profile=page.locator('.tl-sovereign-dialog');await profile.waitFor();await profile.locator('.tl-sovereign-identity').waitFor();assert.equal(await profile.locator('.tl-sovereign-avatar-crest svg').count(),1);assert.equal(await profile.locator('.tl-sovereign-ribbons').count(),1);assert.equal(await profile.locator('.tl-sovereign-contour').count(),1);assert.equal(await profile.locator('.tl-crown-center').count(),1);await page.waitForTimeout(1000);
  assert.ok(await profile.evaluate(el=>el.scrollWidth<=el.clientWidth+2));await page.screenshot({path:'test-artifacts/owner-sovereign-'+width+'.png'});
- await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await profile.locator('.tl-sovereign-avatar-ring i').evaluate(e=>getComputedStyle(e).animationName),'none');await profile.getByRole('button',{name:'Закрыть профиль'}).click();assert.deepEqual(errors,[]);await page.close();
+ await page.emulateMedia({reducedMotion:'reduce'});assert.equal(await profile.locator('.tl-sovereign-avatar-ring i').evaluate(e=>getComputedStyle(e,'::before').animationName),'none');await profile.getByRole('button',{name:'Закрыть профиль'}).click();assert.deepEqual(errors,[]);await page.close();
 }
 
 }finally{await browser.close();server.close()}
